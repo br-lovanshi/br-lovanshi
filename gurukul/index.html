@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nandu ki Shararat: Gurukul 2D Cartoon (30 s)</title>
+<meta name="claude:search" content="A 30-second Hindi-style 2D cut-out cartoon set in a thatched gurukul under a banyan tree. Naughty boy Nandu quietly ties the choti of Bholu to a pillar, the camera pushes in on his sly face, Aacharya Dayanand turns around, and the children react. Flat SVG characters, thick outlines, crayon and paper grain texture, squash and stretch, comic sound effects.">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#2a1a10;font-family:'Baloo 2',system-ui,sans-serif;color:#f6ead0}
+body{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px}
+.w{width:min(100%,1180px);aspect-ratio:16/9;position:relative;border:6px solid #2b1a12;border-radius:12px;overflow:hidden;background:#000}
+svg#st{width:100%;height:100%;display:block}.paper{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5}
+.bar{display:flex;gap:8px;align-items:center}button{font:inherit;font-weight:800;background:#f2a62b;border:4px solid #2b1a12;border-radius:12px;padding:2px 14px;cursor:pointer}
+body.r{padding:0;background:#000}body.r .w{width:1280px;height:720px;border:0;border-radius:0;aspect-ratio:auto}body.r .bar{display:none}
+.o{stroke:#2b1a12;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}.o3{stroke:#2b1a12;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.nf{fill:none}
+.txt{font-family:'Baloo 2','Noto Sans Devanagari',system-ui,sans-serif;font-weight:800}
+</style>
+</head>
+<body>
+<div class="w">
+<svg id="st" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+<defs>
+<filter id="crayon" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+ <feTurbulence id="warpT" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" result="warp"/>
+ <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="wob"/>
+ <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" result="grain"/>
+ <feColorMatrix in="grain" type="saturate" values="0" result="gg"/>
+ <feComponentTransfer in="gg" result="gt"><feFuncR type="linear" slope="0.45" intercept="0.66"/><feFuncG type="linear" slope="0.45" intercept="0.66"/><feFuncB type="linear" slope="0.45" intercept="0.66"/></feComponentTransfer>
+ <feBlend in="wob" in2="gt" mode="multiply" result="bl"/><feComposite in="bl" in2="wob" operator="in"/>
+</filter>
+<filter id="paperF" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.55 0.2" numOctaves="4" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 0.45 0 0 0 0 0.33 0 0 0 0 0.2 0 0 0 -1.1 0.95"/></filter>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc8e6"/><stop offset=".6" stop-color="#c4ebee"/><stop offset="1" stop-color="#fff2c2"/></linearGradient>
+<clipPath id="scr"><rect width="1280" height="720"/></clipPath>
+</defs>
+<g clip-path="url(#scr)"><g id="fg" filter="url(#crayon)"><g id="cam">
+ <rect x="-600" y="-400" width="2500" height="1500" fill="url(#sky)"/>
+ <g id="clouds"></g><g id="birds"></g>
+ <g id="far"></g>
+ <g id="banyan"></g>
+ <g id="hallBack"></g>
+ <g id="ground"></g>
+ <g id="ac"></g>
+ <g id="pil"></g>
+ <g id="roof"></g>
+ <g id="kids"></g>
+ <g id="rope"></g>
+ <g id="nandu"></g>
+ <g id="frog"></g>
+ <g id="fx"></g>
+ <g id="grass"></g>
+</g></g>
+<g id="title" opacity="0"></g>
+<rect id="vig" width="1280" height="720" fill="none"/>
+</g>
+</svg>
+<svg class="paper" viewBox="0 0 1280 720" preserveAspectRatio="none"><rect width="1280" height="720" filter="url(#paperF)"/></svg>
+</div>
+<div class="bar"><button id="bp">⏸</button><input id="sk" type="range" min="0" max="30" step="0.02" value="0" style="width:300px"><span id="tm">0.0 / 30 s</span></div>
+<script>
+(()=>{
+const NS='http://www.w3.org/2000/svg',$=s=>document.querySelector(s);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>{t=clamp(t);return t*t*(3-2*t)};
+const seg=(t,a,b)=>ease((t-a)/(b-a));
+const INK='#2b1a12',SK='#e8a86e',SKD='#cf8b57';
+const g=(id)=>$('#'+id);
+const H=(id,s)=>{g(id).innerHTML=s};
+const T=(el,x,y,r=0,sx=1,sy=sx)=>el.setAttribute('transform',`translate(${x} ${y}) rotate(${r}) scale(${sx} ${sy})`);
+window.ENV={};
+const env=(k,t)=>{const e=window.ENV[k];if(!e)return 0;const i=Math.floor((t-e.t0)*e.hz);return i<0||i>=e.v.length?0:e.v[i]};
+
+/* ===== static world ===== */
+(function(){
+ let s='';[[140,90,1],[520,60,.8],[900,110,1.1],[1200,70,.9]].forEach(([x,y,k],i)=>{s+=`<g data-c="${i}" data-x="${x}" transform="translate(${x} ${y}) scale(${k})" class="o3" fill="#fff"><ellipse rx="70" ry="26"/><circle cx="-34" cy="-14" r="26"/><circle cx="12" cy="-26" r="32"/><circle cx="44" cy="-8" r="22"/></g>`});H('clouds',s);
+ s='';for(let i=0;i<3;i++)s+=`<g data-b="${i}"><path class="o3 nf" d="M-14 0 Q-7 -9 0 0 Q7 -9 14 0" stroke-width="4"/></g>`;H('birds',s);
+ s=`<path class="o3" d="M-40 380 Q120 300 300 360 Q460 290 640 370 Q800 310 960 360 Q1120 300 1320 370 L1320 470 L-40 470Z" fill="#79b85a"/>`;
+ [[420,330,52],[560,340,44],[860,330,56],[1010,342,44],[1180,336,50]].forEach(([x,y,r])=>{s+=`<g transform="translate(${x} ${y})"><rect class="o3" x="-6" y="0" width="12" height="46" fill="#8a5a2e"/><circle class="o3" cy="-8" r="${r}" fill="#4a9a46"/><circle cx="-14" cy="-20" r="${r*.35}" fill="#7fcf5c"/></g>`});H('far',s);
+ H('banyan',`<path class="o" d="M-30 560 Q10 470 8 340 Q-10 270 40 200 L110 200 Q130 300 118 360 Q116 470 150 560Z" fill="#9a6a3c"/><path class="o3 nf" d="M20 520 Q40 420 30 300 M70 540 Q80 420 70 270 M105 520 Q112 430 100 330"/><g id="can"><circle class="o" cx="-30" cy="150" r="130" fill="#3d8f3f"/><circle class="o" cx="110" cy="70" r="150" fill="#4fa443"/><circle class="o" cx="250" cy="150" r="115" fill="#3d8f3f"/><circle class="o" cx="100" cy="190" r="110" fill="#5db84b"/><g class="o3" fill="#86d05a"><circle cx="60" cy="30" r="28"/><circle cx="190" cy="80" r="24"/><circle cx="-40" cy="110" r="22"/><circle cx="240" cy="150" r="20"/></g></g>`);
+ /* hall back */
+ s=`<rect class="o" x="150" y="150" width="990" height="290" fill="#c9965a"/>`;
+ for(let x=170;x<1140;x+=34)s+=`<path d="M${x} 150 V440" stroke="#a9763f" stroke-width="3" fill="none"/>`;
+ s+=`<g class="o"><rect x="450" y="190" width="380" height="190" rx="6" fill="#8a5a2e"/><rect x="466" y="204" width="348" height="162" fill="#1f5a49"/></g>
+ <g stroke="#f6f0dc" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"><path d="M490 250 q16 -34 34 -8 q10 22 -10 28 M500 232 q10 -8 20 0"/><path d="M700 240 h90 M700 276 h70 M700 312 h90"/></g>
+ <rect class="o" x="150" y="425" width="990" height="26" fill="#b98046"/>
+ <g class="o"><rect x="440" y="440" width="400" height="22" fill="#d9a85a"/></g>`;
+ H('hallBack',s);
+ /* pillars */
+ s='';[[185,590],[720,560],[1100,590]].forEach(([x,b])=>{s+=`<g class="o"><rect x="${x-20}" y="140" width="40" height="${b-140}" fill="#a8683a"/><rect x="${x-26}" y="${b-18}" width="52" height="22" fill="#7a4a28"/></g><path class="o3 nf" d="M${x-6} 160 V${b-30}"/>`});
+ H('pil',s);
+ /* roof */
+ s=`<path class="o" d="M60 150 Q70 40 150 -40 L1130 -40 Q1210 40 1220 150 Q640 175 60 150Z" fill="#e7b64a"/>`;
+ for(let i=0;i<16;i++)s+=`<path class="o3 nf" stroke="#b9852a" d="M${90+i*70} 150 Q${86+i*70} 60 ${110+i*70} -30"/>`;
+ s+=`<path class="o nf" d="M60 150 Q640 175 1220 150" stroke-width="7"/>`;
+ s+=`<g class="o"><rect x="450" y="40" width="380" height="84" rx="8" fill="#f1c24f"/></g><text class="txt" x="640" y="100" text-anchor="middle" font-size="62" fill="#3a2418">गुरुकुल</text>`;
+ s+=`<g id="bell" transform="translate(1150 160)"><path class="o3" d="M0 0 V16" /><path class="o" d="M-20 62 Q-20 22 0 20 Q20 22 20 62Z" fill="#d6a31e"/><circle class="o3" cy="66" r="6" fill="#8a5a1e"/></g>`;
+ H('roof',s);
+ /* ground */
+ s=`<path class="o" d="M-300 445 L1600 445 L1600 900 L-300 900Z" fill="#e8b66a"/>`;
+ s+=`<g class="o3"><path d="M120 560 L1170 560 L1230 620 L60 620Z" fill="#e8742a"/><path d="M80 635 L1210 635 L1290 720 L0 720Z" fill="#f0a22a"/></g>`;
+ s+=`<g fill="#c4893f" class="o3">`;for(let i=0;i<16;i++)s+=`<ellipse cx="${-200+i*130}" cy="${470+(i%4)*14}" rx="${8+i%3*4}" ry="5"/>`;s+=`</g>`;
+ H('ground',s);
+ s='';for(let i=0;i<14;i++){s+=`<g transform="translate(${-40+i*100} ${730+(i%3)*10})"><path class="o3" d="M-14 0 L-8 -34 L-2 -6 L4 -42 L10 -6 L16 -30 L20 0Z" fill="${i%2?'#4fa443':'#3d8f3f'}"/></g>`}
+ H('grass',s);
+})();
+
+/* ===== arm helper ===== */
+function mkArm(parent,sl,sk,w=18){
+ const a=document.createElementNS(NS,'g');
+ a.innerHTML=`<path class="n" fill="none" stroke="${INK}" stroke-width="${w+8}" stroke-linecap="round"/><path class="k" fill="none" stroke="${SK}" stroke-width="${w-4}" stroke-linecap="round"/><path class="s" fill="none" stroke="${INK}" stroke-width="${w+8}" stroke-linecap="butt"/><path class="s2" fill="none" stroke="${sl}" stroke-width="${w+1}" stroke-linecap="butt"/><circle class="h" r="${w*.78}" fill="${sk}" stroke="${INK}" stroke-width="4"/>`;
+ parent.appendChild(a);
+ const [n,s,k]=['.n','.s','.k'].map(q=>a.querySelector(q)),s2=a.querySelector('.s2'),h=a.querySelector('.h');
+ return {el:a,set(x1,y1,x2,y2,bend=0){
+  const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1;
+  const cx=mx-dy/L*bend,cy=my+dx/L*bend;
+  const d=`M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`;n.setAttribute('d',d);k.setAttribute('d',d);
+  const t=.5,ax=lerp(x1,cx,t),ay=lerp(y1,cy,t),bx=lerp(cx,x2,t),by=lerp(cy,y2,t),px=lerp(ax,bx,t),py=lerp(ay,by,t);
+  const d2=`M${x1} ${y1} Q${ax} ${ay} ${px} ${py}`;s.setAttribute('d',d2);s2.setAttribute('d',d2);h.setAttribute('cx',x2);h.setAttribute('cy',y2)}}
+}
+const mk=(parent,tag,html)=>{const e=document.createElementNS(NS,tag);e.innerHTML=html||'';parent.appendChild(e);return e};
+
+/* ===== seated child from behind ===== */
+function kidBack(parent,o){
+ const root=mk(parent,'g'),sq=mk(root,'g');
+ mk(sq,'g',`<ellipse class="o" cx="0" cy="-20" rx="84" ry="30" fill="${o.dhoti}"/><ellipse class="o3" cx="-52" cy="-6" rx="20" ry="9" fill="${SK}"/><ellipse class="o3" cx="52" cy="-6" rx="20" ry="9" fill="${SK}"/>`);
+ const torso=mk(sq,'g');
+ torso.innerHTML=o.girl?
+  `<path class="o" d="M-70 -24 Q-52 -90 -44 -142 L44 -142 Q52 -90 70 -24Z" fill="${o.top}"/><path class="o3 nf" d="M0 -140 V-30"/><path class="o" d="M-46 -142 Q-10 -96 40 -142 Q52 -110 30 -82 Q-10 -70 -50 -90Z" fill="#f4c13a" opacity=".9"/>`:
+  `<path class="o" d="M-50 -28 Q-56 -92 -44 -142 L44 -142 Q56 -92 50 -28Z" fill="${o.top}"/><path class="o3 nf" d="M0 -140 V-30"/>${o.band?`<path class="o3 nf" d="M-46 -64 H46" stroke="#7aa6d4"/>`:''}`;
+ const armsG=mk(sq,'g');const aL=mkArm(armsG,o.top,SK),aR=mkArm(armsG,o.top,SK);
+ const head=mk(sq,'g');
+ head.innerHTML=`<rect class="o3" x="-13" y="-14" width="26" height="22" fill="${SKD}"/><circle class="o" cx="-44" cy="-40" r="10" fill="${SK}"/><circle class="o" cx="44" cy="-40" r="10" fill="${SK}"/><circle class="o" cx="0" cy="-44" r="44" fill="${o.hair}"/>${o.deco}`;
+ return {root,sq,torso,head,aL,aR,o};
+}
+const BRAID=(x,dir)=>`<path class="o" d="M${x} -30 q${dir*14} 30 ${dir*4} 52 q${dir*-8} 20 ${dir*6} 44" fill="none" stroke-width="22" stroke="${INK}"/><path d="M${x} -30 q${dir*14} 30 ${dir*4} 52 q${dir*-8} 20 ${dir*6} 44" fill="none" stroke-width="14" stroke="#1c1411" stroke-linecap="round"/><path class="o3" d="M${x+dir*8} 56 l${dir*12} 4 l-4 14 l-14 -4Z M${x+dir*8} 56 l${-dir*8} 8 l4 12" fill="#e12c2c"/>`;
+const bholu=kidBack(g('kids'),{dhoti:'#ffffff',top:'#f2e6c8',hair:'#1c1411',deco:`<path class="o3 nf" d="M-30 -70 Q0 -90 30 -70 M-20 -50 Q0 -64 20 -50" stroke="#555"/><path id="chotiP" class="o" d="M-6 -86 Q-14 -112 2 -122 Q16 -112 8 -86Z" fill="#1c1411"/><rect class="o3" x="-9" y="-92" width="18" height="9" rx="3" fill="#ff9933"/>`});
+const meera=kidBack(g('kids'),{girl:1,dhoti:'#ffffff',top:'#f7d83a',hair:'#1c1411',deco:`<path class="o3 nf" d="M0 -88 V-60" stroke="#6a5a4a"/>${BRAID(-40,-1)}${BRAID(40,1)}`});
+const gyan=kidBack(g('kids'),{dhoti:'#ffffff',top:'#ffffff',band:1,hair:'#231913',deco:`<path class="o3 nf" d="M-40 -60 Q0 -96 40 -60" stroke="#555"/><path class="o3 nf" d="M-44 -44 L-58 -52 M44 -44 L58 -52" stroke="#2b1a12" stroke-width="4"/>`});
+/* Nandu: body from behind, face turned to camera */
+const nandu=(function(){
+ const root=mk(g('nandu'),'g'),sq=mk(root,'g');
+ mk(sq,'g',`<ellipse class="o" cx="0" cy="-20" rx="92" ry="32" fill="#f0872a"/><path class="o3 nf" d="M-60 -20 q10 16 20 0 M10 -24 q12 16 24 0 M50 -18 q8 14 16 0"/><ellipse class="o3" cx="-58" cy="-6" rx="20" ry="9" fill="${SK}"/><ellipse class="o3" cx="58" cy="-6" rx="20" ry="9" fill="${SK}"/>`);
+ const frogHide=mk(sq,'g');
+ const torso=mk(sq,'g');torso.innerHTML=`<path class="o" d="M-52 -28 Q-60 -92 -46 -146 L46 -146 Q60 -92 52 -28Z" fill="#f3e5bd"/><path class="o3 nf" d="M0 -144 V-30"/>`;
+ const armsG=mk(sq,'g');const aL=mkArm(armsG,'#f3e5bd',SK),aR=mkArm(armsG,'#f3e5bd',SK);
+ const head=mk(sq,'g');
+ head.innerHTML=`<rect class="o3" x="-14" y="-14" width="28" height="24" fill="${SKD}"/><circle class="o" cx="-50" cy="-38" r="11" fill="${SK}"/><circle class="o" cx="50" cy="-38" r="11" fill="${SK}"/>
+ <path class="o" d="M-62 -52 L-76 -92 L-52 -80 L-50 -122 L-28 -92 L-6 -136 L14 -94 L40 -124 L44 -86 L72 -98 L60 -50 Q40 -88 0 -86 Q-40 -88 -62 -52Z" fill="#1c1411"/>
+ <ellipse class="o" cx="0" cy="-40" rx="50" ry="44" fill="${SK}"/>
+ <path class="o" d="M-56 -50 Q-30 -96 0 -92 Q30 -96 56 -50 Q30 -78 0 -74 Q-30 -78 -56 -50Z" fill="#1c1411"/>
+ <path class="o" d="M-4 -96 Q-12 -122 6 -128 Q18 -118 6 -96Z" fill="#1c1411"/><rect class="o3" x="-8" y="-104" width="16" height="9" rx="3" fill="#ff9933"/>
+ <g id="nEyes"><ellipse class="o3" cx="-21" cy="-44" rx="16" ry="18" fill="#fff"/><ellipse class="o3" cx="21" cy="-44" rx="16" ry="18" fill="#fff"/>
+ <circle id="nPL" cx="-21" cy="-44" r="6.5" fill="${INK}"/><circle id="nPR" cx="21" cy="-44" r="6.5" fill="${INK}"/>
+ <path id="nLidL" class="o3" d="M-40 -44 Q-21 -66 -2 -44 L-2 -66 L-40 -66Z" fill="${SK}" opacity="0"/><path id="nLidR" class="o3" d="M2 -44 Q21 -66 40 -44 L40 -66 L2 -66Z" fill="${SK}" opacity="0"/></g>
+ <path id="nBL" class="o" fill="none" d="M-40 -66 L-8 -58"/><path id="nBR" class="o" fill="none" d="M40 -66 L8 -58"/>
+ <path class="o3" d="M-4 -34 Q2 -24 9 -34" fill="#c97f4e"/>
+ <ellipse cx="-34" cy="-18" rx="10" ry="6" fill="#e6574a" opacity=".5"/><ellipse cx="34" cy="-18" rx="10" ry="6" fill="#e6574a" opacity=".5"/>
+ <g id="nM"></g>`;
+ return {root,sq,torso,head,aL,aR,frogHide};
+})();
+const NM={
+ smirk:`<path class="o" fill="#8c2a22" d="M-18 -14 Q4 -2 26 -22 Q6 -14 -18 -14Z"/><rect class="o3" x="8" y="-20" width="8" height="8" fill="#fff"/>`,
+ grin:`<path class="o" fill="#8c2a22" d="M-26 -22 Q0 8 26 -22Z"/><rect class="o3" x="-5" y="-22" width="10" height="11" fill="#fff"/>`,
+ tongue:`<path class="o" fill="#8c2a22" d="M-24 -20 Q0 6 24 -20Z"/><path class="o" fill="#e8736b" d="M-8 -8 Q0 20 10 -8Z"/>`,
+ giggle:`<path class="o" fill="#8c2a22" d="M-22 -22 Q0 14 22 -22Z"/><rect class="o3" x="-4" y="-22" width="9" height="9" fill="#fff"/><path class="o3 nf" d="M-28 -26 q-6 -4 -8 -10 M28 -26 q6 -4 8 -10"/>`,
+ o:`<ellipse class="o" cx="0" cy="-14" rx="8" ry="10" fill="#7a1f1f"/>`,
+ whistle:`<circle class="o" cx="0" cy="-14" r="6" fill="#8c2a22"/>`
+};
+let nmCur='';function setNM(k){if(k!==nmCur){$('#nM').innerHTML=NM[k];nmCur=k}}
+
+/* ===== Aacharya ===== */
+const ac=(function(){
+ const root=mk(g('ac'),'g');
+ const stick=mk(root,'g');
+ const back=mk(root,'g'),front=mk(root,'g');
+ /* BACK view */
+ back.innerHTML=`<g class="o"><path d="M-48 0 L48 0 L66 -6 L50 -150 Q60 -210 48 -240 L-48 -240 Q-60 -210 -50 -150 L-66 -6Z" fill="#f08a1c"/></g>
+ <path class="o3 nf" d="M-30 -230 Q-10 -140 -18 -6 M18 -236 Q30 -130 24 -6 M-48 -200 q16 40 4 90"/>
+ <path class="o" d="M-48 -240 L48 -240 Q54 -214 40 -190 Q0 -170 -40 -190 Q-54 -214 -48 -240Z" fill="#d9731a"/>
+ <rect class="o3" x="-14" y="-262" width="28" height="26" fill="${SKD}"/>`;
+ const armsB=mk(back,'g');const bAL=mkArm(armsB,'#f08a1c',SK,19),bAR=mkArm(armsB,'#f08a1c',SK,19);
+ const bhead=mk(back,'g');bhead.innerHTML=`<circle class="o" cx="-46" cy="-30" r="11" fill="${SK}"/><circle class="o" cx="46" cy="-30" r="11" fill="${SK}"/><circle class="o" cx="0" cy="-34" r="46" fill="#f2efe6"/><path class="o3 nf" d="M-28 -50 Q0 -70 28 -50 M-34 -24 Q0 -10 34 -24"/><circle class="o" cx="0" cy="-92" r="22" fill="#f2efe6"/><path class="o3 nf" d="M-14 -96 q14 -10 28 0"/><rect class="o3" x="-26" y="-76" width="52" height="10" rx="4" fill="#3b86c8"/>`;
+ mk(root,'g').setAttribute('data-x','');
+ /* FRONT view */
+ front.innerHTML=`<g class="o"><path d="M-52 0 L52 0 L70 -6 L56 -150 Q64 -200 50 -236 L-50 -236 Q-64 -200 -56 -150 L-70 -6Z" fill="#f08a1c"/></g>
+ <path class="o" d="M-50 -236 L10 -236 L58 -150 L50 -30 L-6 -20 L-30 -120Z" fill="#d9731a"/>
+ <path class="o3 nf" d="M-20 -230 Q-28 -140 -20 -10 M30 -150 q6 70 -2 130"/>
+ <rect class="o" x="-50" y="-126" width="100" height="14" fill="#f4c13a"/>
+ <g class="o3" fill="#7a4a28">${Array.from({length:11},(_,i)=>{const a=i/10*Math.PI;return `<circle cx="${Math.cos(a)*30}" cy="${-206+Math.sin(a)*58}" r="6"/>`}).join('')}</g>`;
+ const armsF=mk(front,'g');const fAL=mkArm(armsF,'#f08a1c',SK,19),fAR=mkArm(armsF,'#f08a1c',SK,19);
+ const fhead=mk(front,'g');fhead.innerHTML=`<circle class="o" cx="-48" cy="-36" r="11" fill="${SK}"/><circle class="o" cx="48" cy="-36" r="11" fill="${SK}"/>
+ <circle class="o" cx="0" cy="-94" r="22" fill="#f2efe6"/><rect class="o3" x="-26" y="-80" width="52" height="10" rx="4" fill="#3b86c8"/>
+ <path class="o" d="M-54 -40 Q-60 -92 0 -90 Q60 -92 54 -40 Q40 -20 0 -14 Q-40 -20 -54 -40Z" fill="#f2efe6"/>
+ <ellipse class="o" cx="0" cy="-52" rx="40" ry="36" fill="${SK}"/>
+ <path class="o3 nf" d="M-8 -80 V-68" stroke="#d8342c" stroke-width="6"/>
+ <g><ellipse class="o3" cx="-18" cy="-54" rx="11" ry="12" fill="#fff"/><ellipse class="o3" cx="18" cy="-54" rx="11" ry="12" fill="#fff"/><circle id="aPL" cx="-18" cy="-53" r="4.5" fill="${INK}"/><circle id="aPR" cx="18" cy="-53" r="4.5" fill="${INK}"/><path id="aLid" class="o3" d="M-34 -54 H34 V-70 H-34Z" fill="${SK}" opacity="0"/></g>
+ <path id="aBL" class="o" fill="none" stroke="#f2efe6" stroke-width="9" d="M-34 -72 Q-20 -76 -6 -68"/><path id="aBR" class="o" fill="none" stroke="#f2efe6" stroke-width="9" d="M34 -72 Q20 -76 6 -68"/>
+ <path class="o" d="M-48 -34 Q-52 4 -20 18 Q0 36 20 18 Q52 4 48 -34 Q36 -26 0 -28 Q-36 -26 -48 -34Z" fill="#f6f3ea"/>
+ <path class="o3" d="M-20 -32 Q0 -22 20 -32 Q8 -40 0 -36 Q-8 -40 -20 -32Z" fill="#f6f3ea"/>
+ <path class="o3" d="M-3 -44 Q0 -36 4 -44" fill="#c97f4e"/>
+ <ellipse id="aMo" class="o3" cx="0" cy="-14" rx="9" ry="1.5" fill="#7a1f1f"/><path id="aSm" class="o3 nf" d="M-12 -18 Q0 -10 12 -18" opacity="0"/>`;
+ /* danda */
+ stick.innerHTML=`<path class="o" d="M0 0 L0 -330" stroke="#7a4a28" stroke-width="12"/><path d="M0 0 L0 -330" stroke="#a8683a" stroke-width="6" stroke-linecap="round"/>`;
+ return {root,back,front,bAL,bAR,bhead,fAL,fAR,fhead,stick};
+})();
+
+/* ===== fx ===== */
+function bubble(x,y,txt,s=1,rot=0,col='#fff',sz=30,w=60){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path class="o" d="M${-w} -34 Q${-w} -52 ${-w+24} -52 L${w-24} -52 Q${w} -52 ${w} -34 L${w} -8 Q${w} 8 ${w-20} 8 L14 8 L-6 28 L-8 8 L${-w+24} 8 Q${-w} 8 ${-w} -8Z" fill="${col}"/><text class="txt" x="0" y="-12" text-anchor="middle" font-size="${sz}" fill="#2b1a12">${txt}</text></g>`}
+const FX=g('fx');
+const breathe=(t,p)=>1+Math.sin(t*2.2+p)*.012;
+
+/* ===== main render ===== */
+window.render=function(t){
+ $('#warpT').setAttribute('seed',1+Math.floor(t*8)%7);
+ /* camera */
+ let s=1,cx=640,cy=360;
+ const ZN=seg(t,9.6,11.2);
+ if(t<10){s=1+.07*t/10;cx=640;cy=380+(t/10)*20}
+ else if(t<16){s=lerp(1.07,2.5,ZN);cx=lerp(644,830,ZN);cy=lerp(400,478,ZN);if(t>11.2)s=2.5+(t-11.2)*.02}
+ else if(t<20.2){s=2.15-(t-16)*.03;cx=640;cy=330}
+ else if(t<21.4){const u=seg(t,20.2,21.2);s=lerp(2.02,1.0,u);cx=lerp(640,640,u);cy=lerp(330,380,u)}
+ else if(t<27){s=1+(t-21.4)*.006;cx=640;cy=382}
+ else {const u=seg(t,27,29.6);s=lerp(1.03,2.0,u);cx=lerp(640,830,u);cy=lerp(382,478,u)}
+ $('#cam').setAttribute('transform',`translate(640 360) scale(${s}) translate(${-cx} ${-cy})`);
+ /* ambient */
+ document.querySelectorAll('#clouds [data-c]').forEach(c=>{const i=+c.dataset.c;const x=(+c.dataset.x+t*(5+i*2)+300)%1700-300;c.setAttribute('transform',`translate(${x} ${[90,60,110,70][i]}) scale(${[1,.8,1.1,.9][i]})`)});
+ document.querySelectorAll('#birds [data-b]').forEach(b=>{const i=+b.dataset.b;const u=((t-i*1.1)/8);const x=-60+ (u%1)*1500*(u>0?1:0);const y=120+i*40+Math.sin(t*2+i)*14;T(b,x,y,0,1,Math.sin(t*14+i*2)*.9);b.style.opacity=(u>0&&u<1&&t<14)?1:0});
+ T($('#can'),0,0,Math.sin(t*1.1)*.6);
+ T($('#bell'),0,0,Math.sin(t*2.4)*(t>21&&t<26?8*Math.exp(-(t-21)*.3):1.5));
+ /* ---- Aacharya ---- */
+ const turnU=seg(t,16.3,17.0);
+ const aScale=.88,ax=640,ay=442;
+ T(ac.root,ax,ay,0,aScale,aScale*breathe(t,1));
+ const backVis=turnU<.5,w=backVis?1-turnU*2:(turnU-.5)*2;
+ ac.back.style.display=backVis?'':'none';ac.front.style.display=backVis?'none':'';
+ const showF=!backVis;
+ T(ac.back,0,0,0,Math.max(.02,w),1);T(ac.front,0,0,0,Math.max(.02,w),1);
+ /* writing */
+ const wr=t<16.3?1:0;
+ const wx=Math.sin(t*5.2)*14,wy=Math.sin(t*3.3)*6;
+ ac.bAR.set(48,-228,78+wx,-262+wy-(t>1&&t<3.5?0:0),-14);
+ ac.bAL.set(-50,-228,-66,-96,10);
+ T(ac.bhead,0,-262,Math.sin(t*1.4)*1.2);
+ /* danda */
+ let sa=0;const ds=seg(t,25.8,26.5)-seg(t,27.0,27.6);
+ const dandaX=-66;
+ if(t<16.6){T(ac.stick,-66,-90,0);}
+ ac.fAL.set(-50,-226,-72,-100,8);
+ /* front arm with danda raise */
+ const dl=ds;
+ ac.fAR.set(52,-226,lerp(80,92,dl),lerp(-96,-176,dl),-12);
+ T(ac.stick,lerp(-66,0,0),0,0);
+ // stick follows left arm (front: his left is viewer's right? keep fixed relative to left hand)
+ const hx=showF?-72:-66,hy=showF?-100:-96;
+ ac.stick.setAttribute('transform',`translate(${hx} ${hy+90}) rotate(${showF?dl*12*0:0})`);
+ // front expressions
+ const aAmt=Math.max(env('A2',t),env('A3',t),env('A1',t)*(0));
+ const brow=seg(t,17.0,17.8)*(t<20.5?1:1-seg(t,20.5,21));
+ const soft=seg(t,25.2,26.2);
+ T(ac.fhead,0,-236,Math.sin(t*1.3)*.8+(t>26.4&&t<27.8?Math.sin((t-26.4)*9)*5:0));
+ const bl=(t>18.4&&t<18.55)||(t>24.4&&t<24.55);$('#aLid').setAttribute('opacity',bl?1:0);
+ const eyeSweep=t>16.9&&t<17.6?Math.sin((t-16.9)*9)*5:0;
+ $('#aPL').setAttribute('cx',-18+eyeSweep);$('#aPR').setAttribute('cx',18+eyeSweep);
+ const bk=(t<20.5?brow:0)*1;
+ $('#aBL').setAttribute('d',`M-34 ${-72+bk*2} Q-20 ${-76-bk*5+soft*0} -6 ${-68+bk*6-soft*4}`);
+ $('#aBR').setAttribute('d',`M34 ${-72+bk*2} Q20 ${-76-bk*5} 6 ${-68+bk*6-soft*4}`);
+ const mo=$('#aMo'),sm=$('#aSm');
+ mo.setAttribute('ry',1.5+aAmt*12);mo.setAttribute('rx',9+aAmt*3);
+ sm.setAttribute('opacity',(soft>.5&&aAmt<.05)?1:0);mo.setAttribute('opacity',(soft>.5&&aAmt<.05)?0:1);
+ /* ---- kids row 2 ---- */
+ const bx=560,by=562,mxx=300,gx=1020;
+ // bholu
+ let bhY=0,bhRot=0,bhX=0,tor=0,yank=0;
+ const nod=t<21?Math.sin(t*1.7)*3+Math.max(0,Math.sin(t*.7))*4:0;
+ bhRot=nod;
+ if(t>=21){
+  const u=t-21;
+  if(u<.35){bhY=-ease(u/.35)*34;bhRot=-4;}
+  else if(u<.55){bhY=-34*(1-ease((u-.35)/.2))-0;bhRot=lerp(-4,30,ease((u-.35)/.2));bhX=ease((u-.35)/.2)*22}
+  else{const v=u-.55;bhY=0;bhRot=30*Math.exp(-v*1.4)*Math.cos(v*8)+6*Math.exp(-v*.4);bhX=22*Math.exp(-v*1.2)}
+  if(u>3.5){bhRot=lerp(bhRot,3,seg(t,24.5,25.5));bhX=lerp(bhX,0,seg(t,24.5,25.5))}
+ }
+ yank=t>=21.35?1:0;
+ const bSq=t>=21.2&&t<22.0?1+Math.sin((t-21.2)*14)*.08:1;
+ T(bholu.root,bx+bhX*.4,by+bhY,0,1,breathe(t,2)*bSq);
+ T(bholu.head,0,-146,bhRot);
+ bholu.aL.set(-50,-134,-84,-54,6);bholu.aR.set(50,-134,84,-54,-6);
+ // meera
+ const mg=(t>21.8&&t<26)?Math.sin(t*26)*2.2:0;
+ T(meera.root,mxx,by+(mg*.4),0,1,breathe(t,3));
+ T(meera.torso,0,-30,mg);T(meera.head,0,-146,Math.sin(t*1.3)*2+mg*1.3);
+ meera.aL.set(-60,-130,-84,-56,6);meera.aR.set(60,-130,84,-56,-6);
+ // gyan
+ const fp=seg(t,21.6,22.2)-seg(t,25.2,26);
+ T(gyan.root,gx,by,0,1,breathe(t,4));T(gyan.head,0,-146,Math.sin(t*1.5)*2.5+fp*-6);
+ gyan.aL.set(-50,-134,-84,-54,6);
+ gyan.aR.set(50,-134,lerp(84,34,fp),lerp(-54,-196,fp),lerp(-6,-26,fp));
+ /* ---- pillar & rope ---- */
+ const tieA=seg(t,4.4,5.4),tied=t>=7.6;
+ const pshake=t>=21.4?Math.exp(-(t-21.4)*1.6)*Math.sin((t-21.4)*30)*5:0;
+ g('pil').setAttribute('transform',`translate(${pshake*0} 0)`);
+ // choti tip world pos
+ const hp={x:bx+bhX*.4,y:by+bhY-146},ra=bhRot*Math.PI/180;
+ const tipL={x:2,y:-122};
+ const ctip={x:hp.x+tipL.x*Math.cos(ra)-tipL.y*Math.sin(ra),y:hp.y+tipL.x*Math.sin(ra)+tipL.y*Math.cos(ra)};
+ const knot={x:722+pshake,y:430};
+ let rope='';
+ // nandu hand
+ const nx=830,ny=712,NS_=1.25;
+ let hand={x:0,y:0};
+ const ropeVis=t>=4.4;
+ if(ropeVis){
+  let endp=knot;
+  if(!tied){const rr=seg(t,4.4,5.6);const sway=Math.sin(t*10)*6*(t>5.8&&t<7.6?1:0);endp={x:lerp(ctip.x+30,knot.x,rr)+sway,y:lerp(ctip.y+70,knot.y,rr)+sway*.4}}
+  const sag=yank?0:(tied?30:50);
+  const mx2=(ctip.x+endp.x)/2,my2=(ctip.y+endp.y)/2+sag;
+  rope=`<path d="M${ctip.x} ${ctip.y} Q${mx2} ${my2} ${endp.x} ${endp.y}" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M${ctip.x} ${ctip.y} Q${mx2} ${my2} ${endp.x} ${endp.y}" fill="none" stroke="#e0b25a" stroke-width="5" stroke-linecap="round"/>`;
+  if(tied)rope+=`<g transform="translate(${knot.x} ${knot.y})"><circle class="o3" r="10" fill="#e0b25a"/><path class="o3 nf" d="M-6 -6 l12 12 M6 -6 l-12 12"/></g>`;
+  hand=endp;
+ }
+ g('rope').innerHTML=rope;
+ /* ---- Nandu ---- */
+ const nsh=(t>8.2&&t<10.2)||(t>11.4&&t<15.8)?Math.sin(t*30)*2.2:0;
+ const nq=(t>=11.2&&t<15.8)?1+Math.sin(t*30)*.02:1;
+ T(nandu.root,nx,ny,0,NS_,NS_*breathe(t,5)*nq);
+ T(nandu.torso,0,-30,nsh*.6);
+ T(nandu.head,0,-146,t<3.4?-3:(Math.sin(t*3)*2+nsh*1.5));
+ // arms
+ let tgtR={x:0,y:0};
+ const sh=[{x:-54,y:-134},{x:54,y:-134}];
+ const rel=(p)=>({x:(p.x-nx)/NS_,y:(p.y-ny)/NS_});
+ if(t>=4.4&&t<21.0){const h=rel(hand);const reach=t<7.6?1:1-seg(t,7.6,8.4);const rest={x:-96,y:-60};tgtR={x:lerp(rest.x,Math.max(-190,h.x),reach),y:lerp(rest.y,Math.max(-230,h.y),reach)}}
+ else tgtR={x:-92,y:-58};
+ // left arm behind back (holds frog) most of time
+ const behind=t>=3.2&&t<23;
+ nandu.aL.set(-54,-134,tgtR.x,tgtR.y,16);
+ // Nandu's viewer-left arm: rubs hands / behind back
+ const rub=t>=3.4&&t<4.4?Math.sin(t*20)*6:0;
+ if(behind&&!(t>=3.4&&t<4.4))nandu.aR.set(54,-134,30,-70,16);
+ else nandu.aR.set(54,-134,46+rub,-96,-10);
+ if(t<4.4||t>=21)nandu.aL.set(-54,-134,-46-rub,-96,10);
+ // face
+ const pl=$('#nPL'),pr=$('#nPR');let lx=0,ly=0;
+ if(t<3.4){lx=-3;ly=-4}                       // watching teacher
+ else if(t<4.4){lx=4;ly=0}
+ else if(t<8){lx=-4+Math.sin(t*3)*1.5;ly=-1}   // looking at knot
+ else if(t<10){lx=7;ly=0}                      // to camera
+ else if(t<16){lx=Math.sin(t*5)*7;ly=Math.cos(t*3)*2}
+ else if(t<21){lx=0;ly=-4}
+ else if(t<25){lx=Math.sin(t*2)*4;ly=-5}
+ else {lx=6;ly=0}
+ pl.setAttribute('cx',-21+lx);pl.setAttribute('cy',-44+ly);pr.setAttribute('cx',21+lx);pr.setAttribute('cy',-44+ly);
+ let nm='smirk',bL=-66,bRr=-66,bi=-58;
+ if(t<3.4){nm='o';bL=-70;bRr=-70}
+ else if(t<8.2){nm='smirk';bL=-72;bRr=-60;bi=-54}
+ else if(t<10.4){nm='giggle'}
+ else if(t<11.4){nm='grin'}
+ else if(t<13.4){nm='giggle';bL=-76;bRr=-76}
+ else if(t<14.6){nm='tongue';bL=-74;bRr=-62}
+ else if(t<16){nm='grin';bL=-72;bRr=-66}
+ else if(t<21.2){nm='o'}
+ else if(t<25.6){nm='whistle';bL=-70;bRr=-70}
+ else if(t<28.6){nm='grin'}
+ else nm='smirk';
+ setNM(nm);
+ const wig=(t>11&&t<15.5)?Math.sin(t*14)*5:0;
+ $('#nBL').setAttribute('d',`M-40 ${bL+wig} L-8 ${-58+(bL+66)*-.3}`);$('#nBR').setAttribute('d',`M40 ${bRr-wig} L8 ${-58+(bRr+66)*-.3}`);
+ const wink=t>=29.0&&t<29.5;
+ $('#nLidR').setAttribute('opacity',wink?1:0);
+ const blk=(Math.floor(t*10)%23===0);$('#nLidL').setAttribute('opacity',blk?1:0);if(!wink)$('#nLidR').setAttribute('opacity',blk?1:0);
+ // sly squint during zoom
+ if(t>12&&t<13.4){$('#nLidL').setAttribute('opacity',.0)}
+ /* ---- frog ---- */
+ let fr='';
+ if(t>=22.6&&t<27.2){
+  const u=(t-22.6)/1.9;const hops=3,hu=clamp(u)*hops,i=Math.floor(Math.min(hu,2.999)),f=hu-i;
+  const x0=[880,780,690,610];const x=lerp(x0[i],x0[i+1],f),y=700-Math.sin(f*Math.PI)*60-(clamp(u)>=1?0:0);
+  const sq2=f<.1||f>.9?.85:1;
+  const off=t>26?0:0;
+  fr=`<g transform="translate(${x} ${y}) scale(${1.4} ${1.4*sq2})"><ellipse class="o3" cx="0" cy="-12" rx="22" ry="16" fill="#6fc13f"/><circle class="o3" cx="-12" cy="-26" r="9" fill="#6fc13f"/><circle class="o3" cx="12" cy="-26" r="9" fill="#6fc13f"/><circle cx="-12" cy="-27" r="3.5" fill="#fff"/><circle cx="12" cy="-27" r="3.5" fill="#fff"/><circle cx="-11" cy="-27" r="1.8" fill="${INK}"/><circle cx="13" cy="-27" r="1.8" fill="${INK}"/><path class="o3 nf" d="M-9 -10 q9 6 18 0"/><ellipse class="o3" cx="-24" cy="-2" rx="12" ry="5" fill="#5aa631"/><ellipse class="o3" cx="24" cy="-2" rx="12" ry="5" fill="#5aa631"/></g>`;
+ }
+ g('frog').innerHTML=fr;
+ /* ---- fx bubbles ---- */
+ let f='';
+ const pop=(a,b)=>t>=a&&t<b?Math.min(1,(t-a)/.18)*(1+Math.sin((t-a)*9)*.04):0;
+ let p;
+ if(p=pop(8.4,10.0))f+=bubble(960,470,'हीही!',p,6,'#fff',32,64);
+ if(p=pop(1.0,2.8))f+=bubble(700,140,'बच्चों, ध्यान से सुनो!',p,-2,'#fff6c8',26,170);
+ if(p=pop(17.6,20.1))f+=bubble(840,150,'नंदू!',p,4,'#fff6c8',34,70);
+ if(p=pop(21.15,22.4))f+=bubble(560,300,'आआ!',p*1.2,-6,'#fff',40,70);
+ if(p=pop(22.0,24.0))f+=bubble(330,360,'हीही!',p,-4,'#fff',30,60);
+ if(p=pop(22.3,24.0))f+=bubble(940,360,'उफ़्!',p,4,'#fff',30,56);
+ if(p=pop(24.7,26.0))f+=bubble(660,650,'टर्र!',p,3,'#e9ffd0',32,60);
+ if(p=pop(25.4,27.0))f+=bubble(840,150,'हे राम!',p,-3,'#fff6c8',32,80);
+ if(t>=21.3&&t<21.7){const r=lerp(10,90,(t-21.3)/.4);let st='';for(let i=0;i<16;i++){const a=i*Math.PI/8,rr=i%2?r*.55:r;st+=`${i?'L':'M'}${580+Math.cos(a)*rr} ${330+Math.sin(a)*rr}`}f+=`<path class="o" d="${st}Z" fill="#ffd23f" opacity=".95"/>`}
+ if(t>=6.0&&t<7.6){f+=`<g opacity=".9"><path class="o3 nf" d="M690 425 q8 -10 0 -20 M752 425 q-8 -10 0 -20"/></g>`}
+ FX.innerHTML=f;
+ /* ---- title ---- */
+ const tu=seg(t,28.2,28.9),fo=t>=29.6?0:1;
+ const tl=$('#title');
+ if(t>=28.2){tl.setAttribute('opacity',1);tl.innerHTML=`<g transform="translate(640 ${lerp(790,624,tu)}) rotate(-2)"><path class="o" d="M-300 -52 L300 -52 L320 0 L300 52 L-300 52 L-320 0Z" fill="#f2a62b"/><path class="o3 nf" d="M-282 -40 L282 -40 M-282 40 L282 40"/><text class="txt" x="0" y="20" text-anchor="middle" font-size="68" fill="#2b1a12">नंदू की शरारत</text></g>`}
+ else{tl.setAttribute('opacity',0)}
+ const fade=t<.4?1-t/.4:(t>29.6?(t-29.6)/.4:0);
+ $('#vig').setAttribute('fill',fade>0?'#1a0f08':'none');$('#vig').setAttribute('opacity',fade);
+};
+/* ===== UI ===== */
+if(location.hash==='#r')document.body.classList.add('r');
+let cur=0,play=true,last=performance.now();
+window.render(0);
+const sk=$('#sk');
+$('#bp').onclick=()=>{play=!play;$('#bp').textContent=play?'⏸':'▶'};
+sk.oninput=()=>{cur=+sk.value;window.render(cur)};
+function loop(n){if(play&&!window.__manual){cur=(cur+(n-last)/1000)%30;window.render(cur);sk.value=cur;$('#tm').textContent=cur.toFixed(1)+' / 30 s'}last=n;requestAnimationFrame(loop)}
+if(!location.hash.includes('r'))requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
