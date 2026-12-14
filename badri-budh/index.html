@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badri aur Budh: Sneaking Away (2D Cartoon)</title>
+<meta name="claude:search" content="A 10-second looping 2D cartoon scene in the style of Indian kids' comedy TV. Two mischievous schoolboys, Badri and Budh, tiptoe away from their teacher in a village school courtyard and freeze when he turns around. Drawn as flat cut-out SVG shapes with thick outlines, bright colors, a crayon and paper-grain texture, parallax layers and squash-and-stretch animation. Also described as a Hindi cartoon, cut-out animation or children's comedy animation.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#2b1a12;--paper:#f6ead0}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#3a2417;color:var(--paper);font-family:'Baloo 2',system-ui,sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:14px 10px 24px;gap:10px}
+  h1{margin:0;font-size:clamp(18px,3.2vw,28px);font-weight:800;letter-spacing:.3px}
+  h1 small{font-weight:600;opacity:.75;font-size:.6em;margin-left:8px}
+  .stagewrap{width:min(100%,1180px);aspect-ratio:16/9;background:#000;border:6px solid var(--ink);border-radius:14px;overflow:hidden;position:relative;box-shadow:0 10px 0 #1c110b}
+  svg#stage{width:100%;height:100%;display:block}
+  .paper{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.55}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+  button{font:inherit;font-weight:800;background:#f2a62b;color:var(--ink);border:4px solid var(--ink);border-radius:12px;padding:4px 16px;cursor:pointer;box-shadow:0 4px 0 #1c110b}
+  button:active{transform:translateY(3px);box-shadow:0 1px 0 #1c110b}
+  button.off{background:#c9b28a}
+  .time{font-weight:600;min-width:64px;text-align:center}
+  .cap{max-width:860px;text-align:center;opacity:.85;font-size:15px;line-height:1.35}
+  .o{stroke:#2b1a12;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+  .o3{stroke:#2b1a12;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+  .nf{fill:none}
+  .txt{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800}
+</style>
+</head>
+<body>
+<h1>बद्री और बुद्ध <small>Badri &amp; Budh · cut-out SVG cartoon</small></h1>
+<div class="stagewrap">
+<svg id="stage" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-label="Two schoolboys sneaking away from their teacher">
+<defs>
+  <filter id="crayon" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence id="warpT" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="wob"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" result="grain"/>
+    <feColorMatrix in="grain" type="saturate" values="0" result="gg"/>
+    <feComponentTransfer in="gg" result="gt"><feFuncR type="linear" slope="0.5" intercept="0.62"/><feFuncG type="linear" slope="0.5" intercept="0.62"/><feFuncB type="linear" slope="0.5" intercept="0.62"/></feComponentTransfer>
+    <feBlend in="wob" in2="gt" mode="multiply" result="bl"/>
+    <feComposite in="bl" in2="wob" operator="in"/>
+  </filter>
+  <filter id="paperF" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.55 0.2" numOctaves="4" seed="11"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.33  0 0 0 0 0.2  0 0 0 -1.1 0.95"/>
+  </filter>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc8e6"/><stop offset=".55" stop-color="#bfe8ee"/><stop offset="1" stop-color="#fff2c2"/></linearGradient>
+  <clipPath id="screen"><rect width="1280" height="720"/></clipPath>
+</defs>
+
+<g clip-path="url(#screen)">
+<g id="scene" filter="url(#crayon)">
+  <!-- SKY -->
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <g id="sun" class="o3"><circle cx="1090" cy="120" r="54" fill="#ffd23f"/><g stroke="#f08a1c" stroke-width="6" stroke-linecap="round"><path d="M1090 40v-24M1090 200v24M1010 120h-24M1170 120h24M1034 64l-16-16M1146 176l16 16M1146 64l16-16M1034 176l-16 16"/></g></g>
+  <g id="clouds" data-par="0.04"></g>
+
+  <!-- FAR -->
+  <g id="far" data-par="0.10">
+    <path class="o3" d="M-40 470 Q120 360 300 440 Q460 350 640 450 Q800 380 960 440 Q1120 370 1320 450 L1320 560 L-40 560Z" fill="#7bb661"/>
+    <g id="farTrees"></g>
+  </g>
+
+  <!-- SCHOOL BUILDING (mid) -->
+  <g id="school" data-par="0.22">
+    <rect class="o" x="700" y="330" width="540" height="190" fill="#f2c36b"/>
+    <path class="o" d="M670 335 L970 215 L1270 335 Z" fill="#d8532f"/>
+    <g class="o3" stroke="#a63a1f" fill="none"><path d="M740 316 L970 224 M800 335 L970 258 M900 335 L970 290 M1200 316 L970 224 M1140 335 L970 258 M1040 335 L970 290"/></g>
+    <rect class="o" x="780" y="250" width="380" height="64" rx="10" fill="#8a5a2e"/>
+    <text class="txt" x="970" y="296" text-anchor="middle" font-size="40" fill="#ffe9a8" stroke="#2b1a12" stroke-width="1">ग्राम पाठशाला</text>
+    <g class="o"><rect x="730" y="370" width="92" height="78" fill="#6fc3d1"/><path d="M776 370v78M730 409h92" class="o3"/>
+    <rect x="1118" y="370" width="92" height="78" fill="#6fc3d1"/><path d="M1164 370v78M1118 409h92" class="o3"/></g>
+    <g class="o"><rect x="918" y="376" width="104" height="144" fill="#7a4a28"/><path d="M970 376v144" class="o3"/></g>
+    <g class="o"><rect x="700" y="500" width="540" height="22" fill="#d9a85a"/><rect x="718" y="330" width="18" height="170" fill="#c98a43"/><rect x="1204" y="330" width="18" height="170" fill="#c98a43"/></g>
+    <g id="flag"><path class="o3" d="M970 215 V168" /><path id="flagCloth" class="o3" d="M970 168 L1020 180 L970 198Z" fill="#ff9933"/></g>
+    <g id="crow" transform="translate(1100 268)"><ellipse class="o3" cx="0" cy="0" rx="20" ry="14" fill="#2c2c34"/><circle class="o3" cx="-16" cy="-10" r="10" fill="#2c2c34"/><path class="o3" d="M-26 -10 L-40 -6 L-26 -4Z" fill="#f2a62b"/><circle cx="-18" cy="-12" r="2" fill="#fff"/><path class="o3" d="M18 4 L36 14 L14 10Z" fill="#2c2c34"/></g>
+  </g>
+
+  <!-- BANYAN (mid-near) -->
+  <g id="banyan" data-par="0.38">
+    <path class="o" d="M120 600 Q150 520 150 430 Q130 360 170 300 L260 300 Q290 380 280 450 Q280 540 320 600Z" fill="#9a6a3c"/>
+    <path class="o3 nf" d="M170 560 Q190 470 190 380 M215 590 Q230 480 225 350 M255 590 Q262 490 252 400"/>
+    <g id="canopy">
+      <circle class="o" cx="80" cy="270" r="118" fill="#3d8f3f"/><circle class="o" cx="250" cy="200" r="150" fill="#4fa443"/><circle class="o" cx="420" cy="272" r="120" fill="#3d8f3f"/><circle class="o" cx="240" cy="300" r="110" fill="#5db84b"/>
+      <g fill="#86d05a" class="o3"><circle cx="200" cy="150" r="30"/><circle cx="300" cy="180" r="26"/><circle cx="110" cy="230" r="24"/><circle cx="380" cy="240" r="24"/></g>
+    </g>
+    <g id="roots" class="o3 nf" stroke-width="5"></g>
+  </g>
+
+  <!-- GROUND -->
+  <g id="ground" data-par="0.6">
+    <path class="o" d="M-40 560 L1320 560 L1320 760 L-40 760 Z" fill="#e3b46a"/>
+    <path class="o3 nf" d="M-20 600 Q300 584 640 604 T1300 598 M-20 660 Q320 640 700 666 T1300 650" stroke="#c4893f"/>
+    <g id="pebbles" fill="#c4893f" class="o3"></g>
+  </g>
+
+  <!-- BLACKBOARD ON EASEL -->
+  <g id="boardG" data-par="0.7">
+    <g class="o"><path d="M1090 520 L1070 610 M1210 520 L1230 610" fill="none" stroke-width="9"/>
+    <rect x="1040" y="360" width="230" height="168" rx="6" fill="#8a5a2e"/><rect x="1054" y="374" width="202" height="140" fill="#1f5a49"/></g>
+    <g id="chalk" stroke="#f6f0dc" stroke-width="5" stroke-linecap="round" fill="none" opacity=".95">
+      <path id="ch1" d="M1070 410 h90" pathLength="1"/>
+      <path id="ch2" d="M1070 445 q20 -26 38 0 t38 0 t38 0" pathLength="1"/>
+      <path id="ch3" d="M1070 490 h40 M1090 470 v40 M1128 478 h46 M1128 500 h46" pathLength="1"/>
+    </g>
+  </g>
+
+  <!-- ACTORS -->
+  <g id="actors" data-par="0.8">
+    <g id="shadows"></g>
+    <g id="teacher"></g>
+    <g id="badri"></g>
+    <g id="budh"></g>
+    <g id="fx"></g>
+  </g>
+
+  <!-- FOREGROUND -->
+  <g id="fore" data-par="1.25">
+    <g id="grass"></g>
+    <g class="o"><path d="M1160 740 Q1180 690 1230 700 Q1270 710 1290 740Z" fill="#8f8f9a"/><path d="M-20 740 Q0 700 60 706 Q100 712 110 740Z" fill="#a1a1ac"/></g>
+  </g>
+</g>
+</g>
+</svg>
+<svg class="paper" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true"><rect width="1280" height="720" filter="url(#paperF)"/></svg>
+</div>
+<div class="bar">
+  <button id="bPlay">⏸ Pause</button>
+  <button id="bRe">↺ Replay</button>
+  <button id="bTex">✎ Crayon: on</button>
+  <button id="bSnd" class="off">🔈 Sound: off</button>
+  <input type="range" id="sk" min="0" max="10" step="0.01" value="0" style="width:min(300px,50vw);accent-color:#f2a62b" aria-label="Scrub timeline">
+  <span class="time" id="tm">0.0 / 10 s</span>
+</div>
+<p class="cap">Loop, 10 s: Badri and Budh tiptoe off while Master Ji writes on the board. A twig cracks, he turns, they freeze, he turns back, and they escape behind the banyan. Every body part is its own SVG group.</p>
+
+<script>
+(()=>{
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s);
+const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const html=(g,s)=>{g.innerHTML=s};
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>{t=clamp(t);return t*t*(3-2*t)};
+const LOOP=10;
+
+/* ---------- static decor ---------- */
+(function decor(){
+  // clouds
+  const c=$('#clouds');
+  [[140,90,1],[520,60,.8],[860,130,1.1]].forEach(([x,y,s],i)=>{
+    const g=el('g',{transform:`translate(${x} ${y}) scale(${s})`,'data-cx':x},c);g.dataset.drift=(6+i*3);
+    html(g,`<g class="o3" fill="#fff"><ellipse cx="0" cy="0" rx="70" ry="26"/><circle cx="-34" cy="-14" r="26"/><circle cx="12" cy="-26" r="32"/><circle cx="44" cy="-8" r="22"/></g>`);
+  });
+  // far trees
+  const ft=$('#farTrees');let s='';
+  [60,330,600,880,1160].forEach((x,i)=>{s+=`<g transform="translate(${x} 470)"><path class="o3" d="M-8 0 L-6 -60 L6 -60 L8 0Z" fill="#8a5a2e"/><circle class="o3" cx="0" cy="-86" r="${42+(i%2)*10}" fill="#4a9a46"/></g>`});
+  ft.innerHTML=s;
+  // banyan hanging roots
+  const r=$('#roots');s='';
+  for(let i=0;i<9;i++){const x=40+i*44;s+=`<path data-r="${i}" d="M${x} 300 q4 60 0 ${100+(i%3)*30}" stroke="#7a4d28" />`}
+  r.innerHTML=s;
+  // pebbles + grass
+  s='';for(let i=0;i<14;i++){s+=`<ellipse cx="${40+i*95+(i%3)*14}" cy="${590+(i%4)*38}" rx="${8+(i%3)*4}" ry="5"/>`}$('#pebbles').innerHTML=s;
+  s='';for(let i=0;i<12;i++){const x=i*112+20;s+=`<g transform="translate(${x} ${705+(i%3)*14})" data-g="${i}"><path class="o3" d="M-14 0 L-8 -34 L-2 -6 L4 -42 L10 -6 L16 -30 L20 0Z" fill="${i%2?'#4fa443':'#3d8f3f'}"/></g>`}$('#grass').innerHTML=s;
+})();
+
+/* ---------- character builders ---------- */
+const SK='#dfa06a',INK='#2b1a12';
+function boy(id,o){
+  const w=o.chub||1;
+  return `<g data-p="root"><g data-p="sq">
+  <g transform="translate(${-15*w} -62)"><g data-p="legL"><path class="o" d="M-9 0 L9 0 L8 56 L-8 56Z" fill="${SK}"/><rect class="o3" x="-9" y="38" width="18" height="18" fill="#fff"/><path class="o" d="M-11 52 Q-11 64 4 64 L18 64 Q20 56 9 52Z" fill="#3a2418"/></g></g>
+  <g transform="translate(${15*w} -62)"><g data-p="legR"><path class="o" d="M-9 0 L9 0 L8 56 L-8 56Z" fill="${SK}"/><rect class="o3" x="-9" y="38" width="18" height="18" fill="#fff"/><path class="o" d="M-11 52 Q-11 64 4 64 L18 64 Q20 56 9 52Z" fill="#3a2418"/></g></g>
+  <g data-p="torso">
+    <path class="o" d="M${-30*w} -62 Q${-33*w} -92 ${-29*w} -102 L${29*w} -102 Q${33*w} -92 ${30*w} -62Z" fill="#23407a"/>
+    <path class="o" d="M${-29*w} -100 L${-33*w} -150 Q0 -162 ${33*w} -150 L${29*w} -100Z" fill="#fffaf0"/>
+    <path class="o3" d="M-14 -152 L0 -138 L14 -152" fill="#fff"/>
+    <path class="o3" d="M-6 -142 L6 -142 L10 -112 L0 -102 L-10 -112Z" fill="#d8342c"/><rect class="o3" x="-7" y="-148" width="14" height="10" rx="3" fill="#b8231c"/>
+    <path class="o3 nf" d="M${-26*w} -70 h${52*w}" stroke="#1a2c58"/>
+  </g>
+  <g transform="translate(${-30*w} -144)"><g data-p="armL"><path class="o" d="M-8 -2 Q-11 20 -8 26 L9 26 Q12 20 8 -2Z" fill="#fffaf0"/><rect class="o" x="-6" y="24" width="12" height="28" rx="6" fill="${SK}"/><circle data-p="handL" class="o" cx="0" cy="58" r="10" fill="${SK}"/></g></g>
+  <g transform="translate(${30*w} -144)"><g data-p="armR"><path class="o" d="M-8 -2 Q-11 20 -8 26 L9 26 Q12 20 8 -2Z" fill="#fffaf0"/><rect class="o" x="-6" y="24" width="12" height="28" rx="6" fill="${SK}"/><circle data-p="handR" class="o" cx="0" cy="58" r="10" fill="${SK}"/></g></g>
+  <g transform="translate(0 -148)"><g data-p="head">
+    <circle class="o" cx="${-(o.rx+2)}" cy="-44" r="10" fill="${SK}"/><circle class="o" cx="${o.rx+2}" cy="-44" r="10" fill="${SK}"/>
+    <ellipse class="o" cx="0" cy="-44" rx="${o.rx}" ry="${o.ry}" fill="${SK}"/>
+    ${o.hair}
+    <g data-p="eyes">
+      <g data-p="eyeL" transform="translate(${-o.ex} -48)"><ellipse class="o3" cx="0" cy="0" rx="${o.er}" ry="${o.er+1}" fill="#fff"/><circle data-p="pupL" cx="0" cy="1" r="5.2" fill="${INK}"/><circle cx="-2" cy="-2" r="1.8" fill="#fff"/><path data-p="lidL" d="M${-o.er-2} ${-o.er*.2} Q0 ${-o.er-6} ${o.er+2} ${-o.er*.2} L${o.er+2} ${-o.er-4} L${-o.er-2} ${-o.er-4}Z" fill="${SK}" class="o3" opacity="0"/></g>
+      <g data-p="eyeR" transform="translate(${o.ex} -48)"><ellipse class="o3" cx="0" cy="0" rx="${o.er2||o.er}" ry="${(o.er2||o.er)+1}" fill="#fff"/><circle data-p="pupR" cx="0" cy="1" r="5.2" fill="${INK}"/><circle cx="-2" cy="-2" r="1.8" fill="#fff"/><path data-p="lidR" d="M${-o.er-2} ${-o.er*.2} Q0 ${-o.er-6} ${o.er+2} ${-o.er*.2} L${o.er+2} ${-o.er-4} L${-o.er-2} ${-o.er-4}Z" fill="${SK}" class="o3" opacity="0"/></g>
+    </g>
+    <path data-p="browL" class="o" fill="none" d="M${-o.ex-12} -68 L${-o.ex+12} -68"/><path data-p="browR" class="o" fill="none" d="M${o.ex-12} -68 L${o.ex+12} -68"/>
+    <path class="o3" d="M-4 -40 Q0 -32 5 -40" fill="#c97f4e"/>
+    <ellipse cx="${-o.rx*.62}" cy="-28" rx="8" ry="5" fill="#e6574a" opacity=".45"/><ellipse cx="${o.rx*.62}" cy="-28" rx="8" ry="5" fill="#e6574a" opacity=".45"/>
+    <g data-p="mouths">${o.mouths}</g>
+  </g></g>
+  </g></g>`;
+}
+const badriHair=`<path class="o" d="M-42 -50 L-50 -86 L-32 -76 L-30 -108 L-14 -84 L0 -116 L14 -84 L30 -108 L32 -76 L50 -86 L42 -50 Q30 -80 0 -82 Q-30 -80 -42 -50Z" fill="#1c1411"/>`;
+const budhHair=`<path class="o" d="M-52 -48 Q-58 -92 -22 -94 Q0 -104 22 -94 Q58 -92 52 -48 Q34 -78 0 -74 Q-34 -78 -52 -48Z" fill="#6b4220"/><path class="o3" d="M0 -98 Q-6 -118 8 -124 Q4 -108 14 -98" fill="#6b4220"/>`;
+const badriMouths=`
+ <g data-m="grin"><path class="o" fill="#8c2a22" d="M-14 -24 Q4 -8 22 -30 Q4 -22 -14 -24Z"/><path class="o3 nf" d="M22 -30 q4 -2 6 -8"/></g>
+ <g data-m="shh" style="display:none"><circle class="o3" cx="0" cy="-24" r="4.5" fill="#8c2a22"/></g>
+ <g data-m="open" style="display:none"><ellipse class="o" cx="0" cy="-20" rx="9" ry="12" fill="#7a1f1f"/><ellipse cx="0" cy="-14" rx="6" ry="4" fill="#e8736b"/></g>
+ <g data-m="worry" style="display:none"><path class="o nf" d="M-14 -22 q5 -7 9 0 t9 0 t9 0"/></g>
+ <g data-m="whistle" style="display:none"><circle class="o" cx="0" cy="-22" r="6" fill="#8c2a22"/></g>`;
+const budhMouths=`
+ <g data-m="grin"><path class="o" fill="#8c2a22" d="M-20 -28 Q0 -2 20 -28Z"/><rect class="o3" x="-5" y="-28" width="10" height="11" fill="#fff"/></g>
+ <g data-m="shh" style="display:none"><circle class="o3" cx="0" cy="-22" r="5" fill="#8c2a22"/></g>
+ <g data-m="open" style="display:none"><ellipse class="o" cx="0" cy="-18" rx="14" ry="16" fill="#7a1f1f"/><rect class="o3" x="-5" y="-33" width="10" height="9" fill="#fff"/><ellipse cx="0" cy="-10" rx="8" ry="5" fill="#e8736b"/></g>
+ <g data-m="worry" style="display:none"><path class="o nf" d="M-16 -22 q5 -7 8 0 t8 0 t8 0 t8 0"/></g>
+ <g data-m="whistle" style="display:none"><circle class="o" cx="0" cy="-20" r="7" fill="#8c2a22"/><path d="M-3 -23 a4 4 0 0 1 4 -2" stroke="#fff" fill="none" stroke-width="2"/></g>`;
+$('#badri').innerHTML=boy('bd',{rx:40,ry:38,ex:16,er:11,hair:badriHair,mouths:badriMouths});
+$('#budh').innerHTML=boy('bu',{rx:49,ry:46,ex:21,er:14,er2:11,hair:budhHair,mouths:budhMouths,chub:1.18});
+
+/* teacher (profile, facing right; mirrored by scale) */
+$('#teacher').innerHTML=`<g data-p="root"><g data-p="flip"><g data-p="sq">
+  <g data-p="caneArm" transform="translate(-6 -214)"><g data-p="armB"><path class="o" d="M-9 0 L9 0 L8 44 L-8 44Z" fill="#2a8c78"/><circle class="o" cx="0" cy="52" r="10" fill="${SK}"/><path class="o" d="M0 52 L-12 150" stroke-width="7" stroke="#7a4d28"/></g></g>
+  <path class="o" d="M-28 -118 L28 -118 L38 -14 L-38 -14Z" fill="#fff6e6"/><path class="o3 nf" d="M-10 -118 L-14 -16 M12 -118 L18 -16"/>
+  <path class="o" d="M-16 -8 Q-16 -2 -4 -2 L22 -2 Q26 -10 12 -12Z" fill="#6b3f22"/><path class="o" d="M-36 -8 Q-36 -2 -24 -2 L-6 -2 Q-4 -10 -18 -12Z" fill="#6b3f22"/>
+  <g data-p="torso"><path class="o" d="M-32 -118 L-36 -206 Q-36 -224 -12 -228 L14 -228 Q36 -224 34 -206 L32 -118Z" fill="#2a8c78"/><path class="o3" d="M-30 -214 L0 -176 L28 -214" fill="#e8c46a"/><path class="o3 nf" d="M0 -176 L0 -120"/>
+  <g class="o3" fill="#f2a62b"><circle cx="-4" cy="-160" r="3"/><circle cx="-4" cy="-140" r="3"/></g></g>
+  <g transform="translate(12 -212)"><g data-p="armF"><path class="o" d="M-9 -2 L9 -2 L8 42 L-8 42Z" fill="#2a8c78"/><rect class="o" x="-6" y="40" width="12" height="32" rx="6" fill="${SK}"/><circle class="o" cx="0" cy="78" r="10" fill="${SK}"/><path class="o" d="M2 80 L10 98" stroke="#fff" stroke-width="6"/></g></g>
+  <g transform="translate(4 -226)"><g data-p="head">
+    <path class="o" d="M-26 -46 Q-42 -36 -34 -12 L-18 -18Z" fill="#5a5a66"/>
+    <circle class="o" cx="-30" cy="-60" r="12" fill="#1c1411"/>
+    <ellipse class="o" cx="2" cy="-32" rx="32" ry="34" fill="${SK}"/>
+    <path class="o3" d="M-24 -52 Q-30 -34 -26 -30" fill="none"/>
+    <circle class="o3" cx="-12" cy="-30" r="8" fill="#cf8b57"/>
+    <path class="o" d="M26 -34 Q46 -26 44 -18 Q36 -14 28 -16Z" fill="${SK}"/>
+    <g data-p="eye"><circle class="o3" cx="18" cy="-38" r="12" fill="#fff"/><circle data-p="pupT" cx="22" cy="-38" r="5" fill="${INK}"/></g>
+    <circle class="o3" cx="18" cy="-38" r="14" fill="none" stroke="#2b1a12"/><path class="o3 nf" d="M4 -38 L-8 -40"/>
+    <path data-p="browT" class="o" fill="none" d="M6 -56 L30 -52"/>
+    <path class="o" fill="#1c1411" d="M12 -14 Q30 -24 46 -16 Q36 -8 24 -8 Q16 -8 12 -14Z"/>
+    <g data-p="tmouths"><path data-m="flat" class="o3 nf" d="M16 -2 q8 2 16 -2"/><path data-m="angry" style="display:none" class="o" fill="#7a1f1f" d="M14 -4 Q26 4 38 -4Z"/></g>
+  </g></g>
+</g></g></g>
+<g data-p="shadowSelf"></g>`;
+
+/* ---------- part references ---------- */
+function refs(root){
+  const q=k=>root.querySelector(`[data-p="${k}"]`);
+  return {root:q('root'),sq:q('sq'),legL:q('legL'),legR:q('legR'),torso:q('torso'),armL:q('armL'),armR:q('armR'),head:q('head'),
+    eyeL:q('eyeL'),eyeR:q('eyeR'),pupL:q('pupL'),pupR:q('pupR'),lidL:q('lidL'),lidR:q('lidR'),browL:q('browL'),browR:q('browR'),mouths:q('mouths'),
+    flip:q('flip'),armF:q('armF'),armB:q('armB'),eye:q('eye'),pupT:q('pupT'),browT:q('browT'),tmouths:q('tmouths')};
+}
+const BD=refs($('#badri')),BU=refs($('#budh')),TC=refs($('#teacher'));
+function mouth(ch,name){const g=ch.mouths||ch.tmouths;g.querySelectorAll('[data-m]').forEach(m=>m.style.display=m.dataset.m===name?'':'none')}
+const R=(g,a,x=0,y=0)=>g.setAttribute('transform',`translate(${x} ${y}) rotate(${a})`);
+
+/* ---------- fx helpers ---------- */
+const fx=$('#fx');
+function fxClear(){fx.innerHTML=''}
+function bubble(x,y,txt,s=1,col='#fff',rot=0){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path class="o" d="M-60 -34 Q-60 -52 -36 -52 L36 -52 Q60 -52 60 -34 L60 -8 Q60 8 40 8 L14 8 L-6 28 L-8 8 L-36 8 Q-60 8 -60 -8Z" fill="${col}"/><text class="txt" x="0" y="-12" text-anchor="middle" font-size="30" fill="#2b1a12">${txt}</text></g>`}
+function star(x,y,r,s,col){let p='';for(let i=0;i<16;i++){const a=i*Math.PI/8,rr=i%2?r*.55:r;p+=`${i?'L':'M'}${x+Math.cos(a)*rr} ${y+Math.sin(a)*rr}`}return `<path class="o" d="${p}Z" fill="${col}" transform="rotate(${s} ${x} ${y})"/>`}
+
+/* ---------- world state ---------- */
+const TX=930, TY=604;               // teacher feet
+const POS={bd:{x0:790,x1:350},bu:{x0:880,x1:455}};
+const stepP=0.55;
+// sneak progress: moves during [1,3.55] and [6.55,9.1]
+function sneakAmt(t){ // 0..1 total distance fraction
+  const a=ease((t-1)/0.25)*0, d1=clamp((t-1)/(3.55-1)), d2=clamp((t-6.55)/(9.1-6.55));
+  const w1=2.55,w2=2.55; return (d1*w1+d2*w2)/(w1+w2);
+}
+function sneaking(t){return (t>=1&&t<3.55)||(t>=6.55&&t<9.1)}
+const frozen=t=>t>=3.7&&t<6.45;
+
+function poseBoy(ch,who,t,sm){
+  const o=POS[who];
+  const frac=sneakAmt(t);
+  let x=lerp(o.x0,o.x1,frac)+(who==='bu'?0:0);
+  const tiptoe=sneaking(t)?1:0;
+  const ph=((t-(who==='bu'?0.08:0))%stepP)/stepP;
+  let bob=0,sx=1,sy=1,la=0,ra=0,aL=8,aR=-8,head=0,tilt=0;
+  let lookX=3,lookY=0,eyesScale=1,mo='grin',bl=0;
+  const dang=Math.sin(ph*Math.PI*2);
+  if(tiptoe){
+    bob=-Math.abs(dang)*14-10;   // up on toes
+    sy=1+Math.cos(ph*Math.PI*4)*.035-.03;sx=2-sy-.0;sx=1/sy;
+    la=dang*26;ra=-dang*26;
+    if(who==='bd'){ aR=-150+Math.sin(t*8)*3; aL=10-dang*20; mo='shh'; head=-4+dang*2; }
+    else { aR=-60+dang*50; aL=60-dang*50; mo='shh'; head=5+dang*4; tilt=dang*3; }
+    lookX=5;
+  }else if(t<1){
+    // start: both standing, looking at the teacher, Budh yawns
+    la=ra=0;aL=8+Math.sin(t*3)*4;aR=-8-Math.sin(t*3)*4;lookX=5;mo=who==='bd'?'grin':'grin';
+    bob=Math.sin(t*5)*1.5;
+    if(who==='bd') aR=-150;
+  }else if(frozen(t)){
+    // frozen mid-step, wobbling, whistling
+    const ft=t-3.7; const wob=Math.sin(ft*20)*2.2;
+    bob=-14; la=26+wob; ra=-26-wob;
+    sx=1+.03*Math.sin(ft*26);sy=1/sx;
+    head=wob;
+    lookX=-5+Math.sin(ft*3)*6; lookY=-4;   // looking up innocently
+    if(who==='bd'){mo=(t>4.6&&t<5.9)?'grin':'worry';aR=-40+wob*3;aL=40-wob*3; lookX=-6;}
+    else {mo=(t>4.3&&t<5.9)?'whistle':'worry';aR=-20;aL=-20;}
+    if(t>5.9) {mo=who==='bd'?'grin':'worry'}
+  }else{
+    // after final reach: duck behind banyan, peek
+    if(t>=9.1){
+      const k=t-9.1;
+      bob=0;sy=1+Math.sin(k*12)*.02;sx=1/sy;aL=8;aR=who==='bd'?-170+Math.sin(k*8)*8:-8;
+      mo='grin';lookX=lookX; if(k>.4){lookX=-6}
+      head=Math.sin(k*5)*3;
+    }
+    if(t>=3.55&&t<3.7){ // surprise (twig crack)
+      const k=(t-3.55)/.15; bob=-18*k;sy=1+.08*k;sx=1/sy; mo='open'; lookX=6;
+    }
+  }
+  // twig crack reaction before turn (Budh steps on twig at 3.0)
+  if(who==='bu'&&t>=3.0&&t<3.7){const k=clamp((t-3.0)/.2);mo='open';bob-=6*k;aR=-100+Math.sin(t*40)*10;aL=100;sx=1;sy=1}
+  if(who==='bd'&&t>=3.0&&t<3.7){mo='open'}
+  // blink
+  const bt=(t+(who==='bu'?.9:0))%2.4; bl=bt<.12?1:0;
+  // apply
+  ch.root.setAttribute('transform',`translate(${x} ${TY+4+(who==='bu'?2:0)}) scale(${who==='bd'?.82:.88})`);
+  ch.sq.setAttribute('transform',`translate(0 ${bob}) scale(${sx} ${sy})`);
+  R(ch.legL,la);R(ch.legR,ra);
+  R(ch.armL,aL);R(ch.armR,aR);
+  R(ch.head,head+tilt*1,0,0);
+  ch.eyeL.setAttribute('transform',ch.eyeL.getAttribute('transform').replace(/scale\([^)]*\)/,'')+` scale(1 ${bl?.1:1})`);
+  ch.eyeR.setAttribute('transform',ch.eyeR.getAttribute('transform').replace(/scale\([^)]*\)/,'')+` scale(1 ${bl?.1:1})`);
+  ch.pupL.setAttribute('cx',lookX);ch.pupL.setAttribute('cy',1+lookY);ch.pupR.setAttribute('cx',lookX);ch.pupR.setAttribute('cy',1+lookY);
+  if(who==='bd'){ // sly eyes (half-lid) during sneak
+    const sly=tiptoe||t<1?1:0; ch.lidL.setAttribute('opacity',sly?1:0);ch.lidR.setAttribute('opacity',sly?1:0);
+    ch.browL.setAttribute('d',sly?'M-30 -70 L-8 -64':'M-30 -72 L-8 -76');ch.browR.setAttribute('d',sly?'M8 -64 L30 -74':'M8 -76 L30 -72');
+  }else{
+    const w=frozen(t)||t>=3&&t<3.7;
+    ch.browL.setAttribute('d',w?'M-36 -78 L-8 -84':'M-36 -74 L-8 -74');ch.browR.setAttribute('d',w?'M8 -84 L36 -78':'M8 -74 L36 -74');
+  }
+  mouth(ch,mo);
+  return {x,bob};
+}
+
+function poseTeacher(t){
+  // facing: +1 right (board), -1 left (boys)
+  let face=1,flipX=1,write=1,angry=0;
+  const toL=clamp((t-3.5)/.45), toR=clamp((t-6.1)/.45);
+  let f= t<3.5?1: t<6.1? -1+0 : 1;
+  // animate flip using scaleX
+  if(t>=3.5&&t<3.95){const k=(t-3.5)/.45; flipX=Math.cos(k*Math.PI); }
+  else if(t>=6.1&&t<6.55){const k=(t-6.1)/.45; flipX=-Math.cos(k*Math.PI); }
+  else flipX=(t>=3.95&&t<6.1)?-1:1;
+  const facingLeft=flipX<0;
+  const writing=(t<3.0)||(t>6.7);
+  const wob=writing?Math.sin(t*9)*6:0;
+  const arm=writing?-110+Math.sin(t*5)*10:-20;
+  const stare=t>=3.95&&t<6.1;
+  const bobT=Math.sin(t*2)*1.2;
+  const sq=1+ (stare?Math.sin((t-3.95)*30)*.012:0);
+  TC.root.setAttribute('transform',`translate(${TX} ${TY})`);
+  TC.flip.setAttribute('transform',`scale(${flipX} 1)`);
+  TC.sq.setAttribute('transform',`translate(0 ${bobT}) scale(1 ${sq})`);
+  R(TC.armF,stare?-60+Math.sin(t*6)*3:arm);
+  R(TC.armB,stare?18:6);
+  TC.head.setAttribute('transform',`rotate(${stare?-3:wob*.25})`);
+  TC.browT.setAttribute('d',stare?'M6 -54 L32 -60':'M6 -56 L30 -52');
+  mouth(TC,stare?'angry':'flat');
+  TC.pupT.setAttribute('cx',stare?24:22);
+  return {stare,writing,flipX};
+}
+
+/* chalk writing progress */
+const chalks=['#ch1','#ch2','#ch3'].map(s=>$(s));
+chalks.forEach(c=>{c.style.strokeDasharray='1';c.style.strokeDashoffset='1'});
+function chalkAt(t){
+  // writes during 0..3.0 and 6.7..10 (loop resets at 0 by erasing quickly)
+  const wt=t<3.0?t:(t>6.7?3.0+(t-6.7):3.0);
+  const tt=wt/3.0;  // 0..1.3
+  chalks.forEach((c,i)=>{const p=clamp(tt*3.2-i*1.0,0,1);c.style.strokeDashoffset=1-p});
+}
+
+/* ---------- camera / parallax ---------- */
+const pars=[...document.querySelectorAll('[data-par]')];
+function camera(t,bx){
+  const cam=clamp(1-(bx-300)/700)*1; // 0..1 as boys go left
+  const camX=-cam*70+Math.sin(t*0.9)*3;
+  pars.forEach(g=>{const f=+g.dataset.par; g.setAttribute('transform',`translate(${camX*(1-f)*.9} 0)`)});
+  // clouds drift
+  $('#clouds').querySelectorAll('g[data-drift]').forEach(c=>{const x=+c.dataset.cx+t*(+c.dataset.drift);const xx=((x+200)%1560)-200;c.setAttribute('transform',c.getAttribute('transform').replace(/translate\([^)]*\)/,`translate(${xx} ${c.getAttribute('transform').match(/translate\([\d.\-]+ ([\d.\-]+)\)/)[1]})`))});
+  // roots sway
+  $('#roots').querySelectorAll('path').forEach((p,i)=>{p.setAttribute('transform',`rotate(${Math.sin(t*1.4+i)*2.4} ${40+i*44} 300)`)});
+  $('#canopy').setAttribute('transform',`translate(0 ${Math.sin(t*1.2)*2})`);
+  $('#grass').querySelectorAll('g').forEach((g,i)=>{const b=g.getAttribute('transform').match(/translate\(([\d.\-]+) ([\d.\-]+)\)/);g.setAttribute('transform',`translate(${b[1]} ${b[2]}) rotate(${Math.sin(t*2+i)*4})`)});
+  $('#flagCloth').setAttribute('d',`M970 168 Q${995+Math.sin(t*5)*6} ${172+Math.sin(t*5)*4} 1022 ${184+Math.sin(t*6)*3} Q995 190 970 198Z`);
+  const cw=$('#crow');cw.setAttribute('transform',`translate(1100 ${268+Math.abs(Math.sin(t*(t>3.2&&t<4?9:1.3)))*(t>3.2&&t<4?-8:0)}) rotate(${(t>3.2&&t<4?Math.sin(t*30)*6:0)})`);
+}
+
+/* shadows */
+function shadows(bdx,bux,tx){
+  $('#shadows').innerHTML=[[tx,TY+6,64,13],[bdx,TY+12,44,10],[bux,TY+14,52,11]].map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#7a4d28" opacity=".35"/>`).join('');
+}
+
+/* FX per frame */
+function fxFrame(t,bd,bu,tp){
+  let s='';
+  // dust puffs on steps
+  if(sneaking(t)){
+    [bd,bu].forEach((b,i)=>{const n=Math.floor((t-(i?.08:0))/stepP);const k=((t-(i?.08:0))%stepP)/stepP;
+      if(k<.35){const a=1-k/.35;s+=`<g opacity="${a*.8}"><circle class="o3" cx="${b.x+26}" cy="${TY+8-k*18}" r="${6+k*16}" fill="#f5deac"/><circle class="o3" cx="${b.x+40}" cy="${TY+14-k*12}" r="${4+k*12}" fill="#f5deac"/></g>`}});
+  }
+  // whisper bubble
+  if(t>1.3&&t<2.3) s+=bubble(bd.x-20,TY-330,'श्श्श…',.8,'#fff',-4);
+  // twig crack
+  if(t>=3.0&&t<3.7){const k=(t-3.0)/.7;s+=`<g opacity="${1-k*k}">${star(bu.x-70,TY-20,46+k*30,k*30,'#ffd23f')}<text class="txt" x="${bu.x-70}" y="${TY-8}" text-anchor="middle" font-size="30" fill="#2b1a12">चट!</text></g>`;
+    s+=`<path class="o" d="M${bu.x-110} ${TY+10} l30 -8 l-6 10 l24 -6" fill="none" stroke="#6b3f22" stroke-width="7"/>`}
+  // teacher ear-twitch lines + exclamation
+  if(t>=3.2&&t<3.6){s+=`<g class="o3" stroke="#d8342c" fill="none" stroke-width="5"><path d="M${TX-34} ${TY-300} l-18 -14 M${TX-40} ${TY-282} l-24 -2 M${TX-34} ${TY-264} l-18 12"/></g>`}
+  if(t>=3.95&&t<5.2){s+=bubble(TX+40,TY-396,'हम्म?!',1,'#fff',2)}
+  // steam from teacher
+  if(tp.stare){const k=(t-3.95);for(let i=0;i<3;i++){const p=((k*1.4+i*.33)%1);s+=`<circle class="o3" cx="${TX-30+Math.sin(p*9+i)*14}" cy="${TY-350-p*70}" r="${6+p*10}" fill="#fff" opacity="${1-p}"/>`}}
+  // sweat drops on boys during freeze
+  if(frozen(t)){[[bd,-1],[bu,1]].forEach(([b,d],i)=>{const k=((t*1.3+i*.4)%1);s+=`<path class="o3" d="M${b.x+d*48} ${TY-250+k*60} q-8 14 0 18 q8 -4 0 -18z" fill="#7cd0f0" opacity="${1-k}"/>`})}
+  // whistle notes
+  if(t>4.3&&t<5.9){const k=t-4.3;for(let i=0;i<2;i++){const p=((k*.9+i*.5)%1);s+=`<text class="txt" x="${bu.x+40+p*30}" y="${TY-265-p*60}" font-size="${28+i*6}" fill="#e8472b" stroke="#2b1a12" stroke-width="1" opacity="${1-p}" transform="rotate(${p*20} ${bu.x+40} ${TY-265})">♪</text>`}}
+  // grin sparkle on Badri
+  if(t>6.6&&t<7.3) s+=bubble(bd.x+10,TY-330,'चलो!',.85,'#fff',3);
+  // escape dust cloud behind banyan
+  if(t>9.1){const k=t-9.1;s+=bubble(bd.x+30,TY-330,'हीही!',.9,'#fff6c8',-3)}
+  fx.innerHTML=s;
+}
+
+/* ---------- sound ---------- */
+let AC=null,soundOn=false;
+function tone(f0,f1,dur,type='sine',vol=.12,delay=0){if(!AC)return;const t0=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t0+dur);g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0008,t0+dur);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+dur+.02)}
+function noise(dur,vol=.2,delay=0){if(!AC)return;const n=AC.sampleRate*dur,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);const s=AC.createBufferSource();s.buffer=b;const g=AC.createGain();g.gain.value=vol;s.connect(g).connect(AC.destination);s.start(AC.currentTime+delay)}
+const events=[[3.0,()=>{noise(.18,.5);tone(180,60,.2,'square',.1)}],[3.55,()=>tone(520,260,.25,'triangle',.12)],[3.98,()=>{tone(140,110,.5,'sawtooth',.07)}],
+ [4.4,()=>{for(let i=0;i<6;i++)tone(900+i*70,1100+i*70,.18,'sine',.1,i*.22)}],[1.3,()=>noise(.35,.06)],[6.6,()=>tone(300,500,.2,'triangle',.1)],[9.3,()=>{tone(700,900,.12,'sine',.1);tone(900,1100,.12,'sine',.1,.15)}]];
+function sfx(a,b){if(!soundOn||!AC)return;events.forEach(([et,fn])=>{if(a<et&&b>=et)fn()});
+  if(sneaking(b)){const sa=Math.floor(a/stepP*2),sb=Math.floor(b/stepP*2);if(sb!==sa)tone(1400,900,.04,'square',.03)}}
+
+/* ---------- main loop ---------- */
+let t=0,last=performance.now(),playing=true,texOn=true,seedAcc=0,seed=1,scrub=false;
+const warp=$('#warpT'),tm=$('#tm');
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const prev=t;
+  if(playing){t+=dt;if(t>=LOOP){t-=LOOP;chalks.forEach(c=>c.style.strokeDashoffset=1)}}
+  if(playing){sfx(prev,t<prev?t+LOOP:t)}
+  // pose
+  const tp=poseTeacher(t);
+  const bd=poseBoy(BD,'bd',t),bu=poseBoy(BU,'bu',t);
+  chalkAt(t);camera(t,bd.x);shadows(bd.x,bu.x,TX);fxFrame(t,bd,bu,tp);
+  // loop fade
+  const fade=t<.35?1-t/.35:t>LOOP-.35?(t-(LOOP-.35))/.35:0;
+  document.querySelector('.stagewrap').style.setProperty('--f',fade);
+  $('#scene').style.opacity=1-fade*.85;
+  // crayon boil (8 fps)
+  if(texOn&&playing){seedAcc+=dt;if(seedAcc>.125){seedAcc=0;seed=seed%5+1;warp.setAttribute('seed',seed)}}
+  tm.textContent=t.toFixed(1)+' / '+LOOP+' s';if(!scrub)$('#sk').value=t;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- controls ---------- */
+$('#sk').addEventListener('input',e=>{scrub=true;playing=false;$('#bPlay').textContent='▶ Play';t=+e.target.value;chalks.forEach(c=>c.style.strokeDashoffset=1)});$('#sk').addEventListener('change',()=>{scrub=false});
+$('#bPlay').onclick=()=>{playing=!playing;$('#bPlay').textContent=playing?'⏸ Pause':'▶ Play'};
+$('#bRe').onclick=()=>{t=0;chalks.forEach(c=>c.style.strokeDashoffset=1);playing=true;$('#bPlay').textContent='⏸ Pause'};
+$('#bTex').onclick=()=>{texOn=!texOn;$('#scene').setAttribute('filter',texOn?'url(#crayon)':'none');$('.paper').style.display=texOn?'':'none';$('#bTex').textContent='✎ Crayon: '+(texOn?'on':'off');$('#bTex').classList.toggle('off',!texOn)};
+$('#bSnd').onclick=()=>{soundOn=!soundOn;try{if(soundOn&&!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC&&AC.state==='suspended')AC.resume()}catch(e){soundOn=false}
+  $('#bSnd').textContent='🔈 Sound: '+(soundOn?'on':'off');$('#bSnd').classList.toggle('off',!soundOn)};
+document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();$('#bPlay').click()}});
+})();
+</script>
+</body>
+</html>
