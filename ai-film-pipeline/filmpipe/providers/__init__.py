@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from ..util import PipelineError
 from .base import Ctx, Provider
+from .image import Gemini, OpenAIImage
 from .manual import Manual
 from .mock import Mock
 from .voice import EdgeTTS, ElevenLabs
@@ -12,6 +13,8 @@ REGISTRY: dict[str, type[Provider]] = {
     "mock": Mock,
     "edge_tts": EdgeTTS,
     "elevenlabs": ElevenLabs,
+    "gemini": Gemini,
+    "openai": OpenAIImage,
 }
 
 # series.yaml `providers:` keys → job stages they serve

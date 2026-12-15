@@ -21,11 +21,12 @@ voices:                      # per-language voice settings, passed to the voice 
   en: {voice: en-IN-PrabhatNeural}
 
 providers:
-  image: manual              # manual | mock   (hand off prompts to Midjourney / Flux / Imagen / Higgsfield …)
+  image: gemini              # gemini | openai | manual | mock   (manual = hand off prompts to Midjourney / Flux / …)
   video: manual              # manual | mock   (Kling / Runway / Veo / Hailuo / Seedance …)
   voice: edge_tts            # edge_tts | elevenlabs | manual | mock
   llm: anthropic             # script drafting (filmpipe draft --api)
 
+image: {gemini_model: gemini-2.5-flash-image, openai_model: gpt-image-1}   # model names change — check provider docs
 llm: {model: claude-opus-5-5, effort: high, max_tokens: 16000}
 
 timing:

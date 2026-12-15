@@ -16,6 +16,7 @@ def series_dir(tmp_path: Path) -> Path:
     dst = tmp_path / "series"
     shutil.copytree(EXAMPLE, dst, ignore=shutil.ignore_patterns(".filmpipe", "shot_list.csv", "generation_queue.*"))
     cfg = yaml.safe_load((dst / "series.yaml").read_text(encoding="utf-8"))
+    cfg["providers"]["image"] = "manual"  # tests must never hit a paid API
     cfg["export"] = {"width": 320, "height": 180, "grain": 0, "lut": None}
     (dst / "series.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
     return dst

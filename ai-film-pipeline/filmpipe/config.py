@@ -62,6 +62,7 @@ DEFAULTS: dict[str, Any] = {
         "lufs": -14.0,
         "true_peak": -1.0,
     },
+    "image": {"gemini_model": "gemini-2.5-flash-image", "openai_model": "gpt-image-1"},
     "export": {"width": 1920, "height": 1080, "grain": 6, "lut": None},
 }
 

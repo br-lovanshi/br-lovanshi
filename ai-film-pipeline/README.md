@@ -96,7 +96,8 @@ Folder skeleton follows the template's `01_script … 05_edit` tree, one per epi
 
 | Stage | Built in |
 |---|---|
-| refs / keyframes / clips | `manual` (queue hand-off), `mock` (placeholders) |
+| refs / keyframes | `gemini` (`GEMINI_API_KEY`), `openai` (`OPENAI_API_KEY`), `manual`, `mock` — approved ref sheets are sent with every keyframe prompt |
+| clips | `manual` (queue hand-off), `mock` (placeholders) |
 | voice | `edge_tts` (free; Hindi + English), `elevenlabs` (`ELEVENLABS_API_KEY`), `manual`, `mock` |
 | script drafting | `draft` writes a prompt packet; `draft --api` calls Claude (`claude-opus-5-5`, adaptive thinking, refusal fallbacks on) |
 
@@ -105,11 +106,11 @@ Add a provider: subclass `Provider` in `filmpipe/providers/`, implement `generat
 
 ## Status — what is and isn't verified
 
-* **Tested (46 tests, `pytest`):** config/lock validation, prompt compilation, every lint rule, state/stale/reject logic, manual hand-off,
+* **Tested (50 tests, `pytest`):** config/lock validation, prompt compilation, every lint rule, state/stale/reject logic, manual hand-off,
   and a **full mock run through real ffmpeg** (two languages, durations match the timeline, audio/video/subtitle streams present, −14 LUFS,
   re-run is a no-op).
-* **Written but only unit-tested against fakes** (no network access for them in the build sandbox): the `edge_tts`, `elevenlabs` and
-  Anthropic adapters. Try one beat first (`run --until vo` on a one-beat script) before a big run.
+* **Written but only unit-tested against fakes** (no network access for them in the build sandbox): the `edge_tts`, `elevenlabs`, `gemini`, `openai` and
+  Anthropic adapters (a live Gemini call authenticated but hit a quota error — image models need a billing-enabled key). Try one beat first (`run --until vo` on a one-beat script) before a big run.
 * **Not built:** image/video generation APIs (hand-off only), real upscaling (Topaz is external — export just sets the target size),
   burned-in captions (soft `mov_text` track + `.srt` instead, to avoid font problems with Devanagari), sound-effect generation
   (drop files named `<ShotID>*.wav` into `03_audio/sfx_ambience/`; ambience = `ambience.*`, score = `music/score.*`).
