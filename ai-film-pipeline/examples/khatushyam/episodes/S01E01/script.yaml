@@ -1,0 +1,174 @@
+# S01E01 — "The Vow of the Weak" (~14 min target). Structure from the Bible §3.
+# status: draft -> `filmpipe lock` (lint clean + research_verified.md ticked) -> locked.
+# Scene 1 is a worked SAMPLE SLICE so the pipeline can run end to end; scenes 2-4 are outline-only —
+# draft them with `filmpipe draft --scene N` (prompt packet) or `--api`.
+# Hindi lines are drafts: have a native speaker review diction before locking.
+episode: S01E01
+title: "The Vow of the Weak"
+status: draft
+
+scenes:
+  - id: 1
+    title: "Cold Open — Kurukshetra at dawn"
+    location: LOC_BorderRidge
+    key_light: "from screen left, low warm sunrise"
+    outline: >-
+      Kurukshetra at dawn. Millions of soldiers assemble. A lone young warrior rides a blue steed toward the
+      battlefield carrying only a bow and three glowing arrows. Voiceover establishes the stakes: a promise to his
+      mother. (Bible Act I, 0:00-2:30)
+    beats:
+      - kind: ai
+        establishing: true
+        location: LOC_KurukshetraDawn
+        vo:
+          hi: "कुरुक्षेत्र। भोर की पहली किरण। लाखों योद्धा, एक ही मैदान।"
+          en: "Kurukshetra. First light. Millions of warriors, one field."
+        framing: "Extreme wide aerial shot, high angle"
+        action: "Mist drifts across the vast plain as endless ranks of soldiers and banners stand motionless in the first light"
+        motion: "Banners ripple, soldiers stand perfectly still"
+        env_motion: "ground mist drifts slowly across the ranks"
+        camera: "Slow drone push-forward"
+        sfx: "low wind, distant war drums (dundubhi)"
+
+      - kind: ai
+        location: LOC_KurukshetraDawn
+        framing: "Extreme close-up, eye-level"
+        action: "A weathered war conch raised to a soldier's lips, breath fogging in the cold dawn air, bronze armour edge soft in the foreground"
+        motion: "His chest swells and the conch lifts a few centimetres"
+        env_motion: "breath mist curls and drifts away"
+        camera: "Locked-off tripod shot"
+        duration: 2.5
+        sfx: "conch (shankh) blast with long echo"
+
+      - kind: ai
+        vo:
+          hi: "हर योद्धा का एक कारण है।"
+          en: "Every warrior here has a reason."
+        framing: "Wide shot, eye-level"
+        chars: [CHAR_Barbarika, CHAR_NeelaGhoda]
+        placement: "left third of the frame"
+        action: "Barbarika sits tall on the indigo steed at the crest of the ridge, small against the vast plain, calm and upright"
+        motion: "The horse takes one slow step forward and his cape stirs"
+        env_motion: "dust drifts across the track below"
+        camera: "Slow dolly-in"
+
+      - kind: ai
+        vo:
+          hi: "सिवाय एक के। वह अकेला आया है।"
+          en: "Except one. He comes alone."
+        framing: "Medium shot, low angle"
+        chars: [CHAR_Barbarika, CHAR_NeelaGhoda]
+        placement: "centre frame"
+        action: "Barbarika rides forward, eyes calm and fixed on the plain, cape streaming behind him"
+        motion: "He rides steadily toward the camera"
+        env_motion: "dust kicked up by the hooves"
+        camera: "Tracking shot beside the rider"
+        sfx: "single horse at a walk, leather creak"
+
+      - kind: ai
+        framing: "Extreme close-up, eye-level"
+        chars: [CHAR_Barbarika]
+        action: "Barbarika's calm dark eyes reflect the pale gold sunrise, steady and unafraid"
+        motion: "He blinks slowly"
+        env_motion: "warm light flickers across his face as the horse moves"
+        camera: "Locked-off tripod shot"
+        duration: 2.5
+
+      - kind: ai
+        vo:
+          hi: "तीन बाण। बस इतना ही उसके पास है।"
+          en: "Three arrows. That is all he carries."
+        framing: "Close-up, slightly low angle"
+        props: [PROP_TeenBaan]
+        action: "the three arrows rest in the quiver at his hip, blue, crimson and gold energy trails glowing softly"
+        motion: "The three energy trails pulse once in sequence"
+        env_motion: "tiny embers of light rise from the arrow tips"
+        camera: "Subtle push-in"
+        sfx: "soft resonant hum, a bowstring creak"
+
+      - kind: ai
+        establishing: true
+        revelation: true
+        vo:
+          hi: "तीन बाण — और यह युद्ध साठ सेकंड में समाप्त।"
+          en: "Three arrows — enough to end this war in sixty seconds."
+        framing: "Wide shot, high angle looking down from the ridge"
+        chars: [CHAR_Barbarika]
+        placement: "lower left, a small silhouette"
+        location: LOC_BorderRidge
+        action: "Barbarika stands as a small silhouette on the ridge looking down over the endless armies below, three arrows glowing at his hip"
+        motion: "He turns his head slightly to take in the plain"
+        env_motion: "mist rolls across the armies below"
+        camera: "Slow pull-back"
+
+      - kind: ai
+        location: LOC_KurukshetraDawn
+        framing: "Extreme wide shot, eye-level"
+        action: "The still plain under the rising sun, banners motionless, a held breath before the war"
+        motion: "Nothing moves except the light"
+        env_motion: "sunlight slowly climbs across the ranks"
+        camera: "Locked-off tripod shot"
+        duration: 3
+        sfx: "wind, a single distant conch"
+
+      - kind: ai
+        vo:
+          hi: "उसने माँ को एक वचन दिया है।"
+          en: "He made his mother a promise."
+        framing: "Close-up, eye-level"
+        chars: [CHAR_Barbarika]
+        action: "Barbarika's expression softens, remembering his mother's words, the sunrise warm on his face"
+        motion: "He exhales slowly and lowers his gaze"
+        env_motion: "a few dust motes drift through the light"
+        camera: "Slow dolly-in"
+
+      - kind: ai
+        revelation: true
+        vo:
+          hi: "सदा हारने वाले के साथ खड़े रहने का।"
+          en: "To always stand with the side that is losing."
+        framing: "Wide shot, low angle"
+        chars: [CHAR_Barbarika, CHAR_NeelaGhoda]
+        placement: "centre frame, from behind"
+        action: "Barbarika rides down the ridge toward the plain, the armies waiting ahead, seen from behind"
+        motion: "He rides down the slope at a measured pace"
+        env_motion: "dust trails behind the hooves"
+        camera: "Slow dolly-in"
+
+      - kind: ai
+        framing: "Close-up, eye-level"
+        props: [PROP_TeenBaan]
+        action: "the glow of the three arrows brightens, then fades slowly to a faint ember"
+        motion: "The glow swells once and settles"
+        env_motion: "embers of light drift upward"
+        camera: "Locked-off tripod shot"
+        duration: 2.5
+
+      - kind: still
+        action: "Title card: 'SHYAM — The Unbeaten' in gold Devanagari and Latin type on deep indigo, faint drifting embers (design in Canva / After Effects)"
+        duration: 3
+
+  - id: 2
+    title: "Bloodline of Titans"
+    location: LOC_BorderRidge
+    outline: >-
+      Flashback to Barbarika's lineage — grandson of Pandava prince Bhima, son of Ghatotkacha and Ahilawati
+      (Maurvi). His rigorous martial and spiritual training under his mother. (Bible Act II, 2:30-6:30)
+      NOTE: add CHAR_ locks for the mother and Ghatotkacha in bible.yaml before drafting.
+
+  - id: 3
+    title: "The Divine Penance"
+    location: LOC_BorderRidge
+    outline: >-
+      Deep in the Himalayas Barbarika meditates fiercely to please Goddess Durga / Lord Shiva and is granted the
+      Three Infallible Arrows (Teen Baan): arrow one marks every target to be destroyed, arrow two marks everything
+      to be spared, arrow three destroys all marked targets and returns to the quiver. (Bible Act III, 6:30-11:00)
+      NOTE: add LOC_Himalaya + the deity locks to bible.yaml first.
+
+  - id: 4
+    title: "The Unbreakable Oath"
+    location: LOC_BorderRidge
+    outline: >-
+      Before departing for Kurukshetra Barbarika swears to his mother: "I will always stand with the side that is
+      losing." Cliffhanger: he reaches the border of Kurukshetra, unaware of the cosmic trap his vow has created.
+      (Bible Act IV, 11:00-14:00)
