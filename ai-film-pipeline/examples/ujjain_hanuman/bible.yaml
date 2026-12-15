@@ -1,0 +1,34 @@
+characters:
+  CHAR_KhadeHanuman: >-
+    Ancient stone-and-vermilion statue of Lord Hanuman standing upright, about eight feet tall, facing south, one hand
+    raised in blessing and the other holding a gada (mace), thick saffron-orange sindoor coating, silver-foil eyes,
+    marigold garlands, weathered old stone base, calm benevolent expression
+  CHAR_Pujari: >-
+    Elderly Indian temple priest, thin build, white beard, saffron dhoti and shawl, sacred thread, red tilak on the
+    forehead, holding a brass aarti thali with a lit diya, serene eyes
+  CHAR_Engineer: >-
+    Middle-aged Indian civil engineer in a white hard hat and orange safety vest over a grey shirt, short black
+    moustache, tired but respectful expression
+  CHAR_Devotees: >-
+    Group of ordinary Indian devotees, men and women of all ages in simple everyday clothes, hands folded in prayer,
+    some holding marigold garlands and diyas, eyes moist and hopeful
+locations:
+  LOC_UjjainRoad: >-
+    Narrow old-city Ujjain road near Sati Gate and Chhatri Chowk at dusk, half-demolished old buildings with exposed
+    brick, rubble piles, barricades, a widened road bed ahead, ancient lanes and a temple shikhara in the distance
+  LOC_TempleSite: >-
+    Open spot where a small old temple stood, the roof and walls now demolished to rubble, only the tall Hanuman
+    statue still standing on its stone base in the middle of the cleared ground, marigold petals at its feet
+props:
+  PROP_Crane: >-
+    Large yellow heavy-duty mobile crane with a thick steel hook, taut steel chains and slings wrapped around a statue
+  PROP_Aarti: >-
+    Brass aarti thali with a ghee diya flame, marigold petals, incense smoke and a small ringing bell
+style: >-
+  Cinematic photorealistic documentary photograph, 35mm lens, shallow depth of field, warm golden-hour key light with
+  soft haze and drifting dust, saffron and teal palette, natural skin texture, subtle film grain, realistic shadows, 16:9.
+negative:
+  - text, watermark, logo, subtitles
+  - cartoon or anime style, plastic skin, extra fingers, distorted hands
+  - mocking, comedic or disrespectful depiction of any deity or devotees
+  - invented sacred symbols, real politicians or identifiable real people

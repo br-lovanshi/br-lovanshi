@@ -1,0 +1,22 @@
+title: "Khade Hanuman Ji, Ujjain — The Statue That Stayed"
+logline: >-
+  A 170-year-old Hanuman statue stands in the way of a Simhastha road-widening in Ujjain; machines fail to move it,
+  and devotees say it shifted only after prayer.
+format: "Vertical-first short documentary-style story (AI visuals)"
+target_duration: "50 s"
+aspect_ratio: "16:9"
+fps: 24
+visual_style: "Cinematic photorealistic Indian street documentary, golden hour, warm saffron on deep teal"
+tone_and_pacing: "Reverent, tense then calm; VO-led; silence after the reveal"
+target_audience: "Hindi + English short-video audience"
+languages: [hi, en]
+prompt_dialect: generic
+voices:
+  hi: {voice: hi-IN-MadhurNeural}
+  en: {voice: en-IN-PrabhatNeural}
+providers: {image: gemini, video: manual, voice: edge_tts, llm: anthropic}
+image: {gemini_model: gemini-2.5-flash-image, openai_model: gpt-image-1}
+timing:
+  clip: {min: 2.0, max: 5.0, establishing_max: 8.0}
+export: {width: 1920, height: 1080, grain: 6, lut: null}
+banned_phrases: [in a world where, little did they know, a symphony of, tapestry of, since the dawn of time]

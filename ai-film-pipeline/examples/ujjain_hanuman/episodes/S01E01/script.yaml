@@ -1,0 +1,118 @@
+episode: S01E01
+title: "The Statue That Stayed"
+status: draft
+scenes:
+  - id: 1
+    title: "Khade Hanuman Ji, Ujjain"
+    location: LOC_TempleSite
+    key_light: "from screen left, low warm sunset"
+    outline: "Road widening for Simhastha 2028; machines fail; devotees pray; people say it then moved."
+    beats:
+      - kind: ai
+        establishing: true
+        location: LOC_UjjainRoad
+        vo:
+          hi: "उज्जैन। सिंहस्थ से पहले, सड़क चौड़ी हो रही थी।"
+          en: "Ujjain. Before Simhastha, the road was being widened."
+        framing: "Wide aerial shot, high angle"
+        action: "Bulldozers and rubble along a half-demolished old road, dusk light"
+        motion: "Dust drifts, machines idle"
+        env_motion: "dust haze moves across the road"
+        camera: "Slow drone push-forward"
+      - kind: ai
+        location: LOC_TempleSite
+        vo:
+          hi: "मंदिर गिरा। खड़े हनुमान जी खड़े रहे।"
+          en: "The temple fell. Khade Hanuman Ji stood."
+        framing: "Medium wide shot, low angle"
+        chars: [CHAR_KhadeHanuman]
+        placement: "centre frame"
+        action: "The tall vermilion statue stands alone among the rubble, marigolds at its feet"
+        motion: "Marigold petals flutter"
+        env_motion: "dust drifts in the golden light"
+        camera: "Slow dolly-in"
+      - kind: ai
+        vo:
+          hi: "एक सौ सत्तर साल पुरानी प्रतिमा।"
+          en: "A statue a hundred and seventy years old."
+        framing: "Close-up, eye-level"
+        chars: [CHAR_KhadeHanuman]
+        action: "Weathered silver eyes and vermilion face of the statue in warm light"
+        motion: "Light shifts slowly across the face"
+        env_motion: "incense haze drifts"
+        camera: "Locked-off tripod shot"
+      - kind: ai
+        vo:
+          hi: "क्रेन लगी। चेन कसी गई।"
+          en: "The crane came. The chains pulled tight."
+        framing: "Wide shot, eye-level"
+        chars: [CHAR_KhadeHanuman, CHAR_Engineer]
+        props: [PROP_Crane]
+        placement: "statue centre, engineer on the right"
+        action: "A yellow crane with taut chains around the statue, engineer watching anxiously"
+        motion: "Chains tighten, the crane strains"
+        env_motion: "dust rises around the crane"
+        camera: "Slow orbit"
+      - kind: ai
+        vo:
+          hi: "प्रतिमा एक इंच नहीं हिली।"
+          en: "The statue did not move an inch."
+        framing: "Extreme close-up, low angle"
+        chars: [CHAR_KhadeHanuman]
+        props: [PROP_Crane]
+        action: "Steel chains taut against the stone base, the statue unmoved"
+        motion: "Chains vibrate with tension, the statue remains still"
+        env_motion: "grit trembles off the chains"
+        camera: "Locked-off tripod shot"
+      - kind: ai
+        vo:
+          hi: "बार-बार कोशिश हुई। हर बार वही नतीजा।"
+          en: "Again and again they tried. The same result."
+        framing: "Medium shot, eye-level"
+        chars: [CHAR_Engineer, CHAR_Devotees]
+        placement: "engineer left, devotees right"
+        action: "The engineer lowers his head in respect while devotees watch in silence"
+        motion: "Devotees fold their hands"
+        env_motion: "dust settles"
+        camera: "Slow dolly-in"
+      - kind: ai
+        vo:
+          hi: "फिर भक्त आए। आरती हुई।"
+          en: "Then devotees came. The aarti began."
+        framing: "Wide shot, eye-level"
+        chars: [CHAR_Pujari, CHAR_Devotees, CHAR_KhadeHanuman]
+        props: [PROP_Aarti]
+        placement: "priest in front, devotees behind, statue centre background"
+        action: "The priest performs aarti before the statue, devotees pray in the golden dusk"
+        motion: "Diya flame flickers, priest circles the thali"
+        env_motion: "incense smoke curls upward"
+        camera: "Slow push-in"
+      - kind: ai
+        vo:
+          hi: "लोग कहते हैं, प्रार्थना बाद वह हिली।"
+          en: "People say, after prayer, it moved."
+        framing: "Wide shot, low angle"
+        chars: [CHAR_KhadeHanuman, CHAR_Engineer]
+        props: [PROP_Crane]
+        placement: "statue centre"
+        action: "The statue rises gently in the crane slings, chains slack and gentle, golden light on its face"
+        motion: "The statue lifts smoothly a few centimetres"
+        env_motion: "marigold petals fall softly"
+        camera: "Slow tilt-up"
+        revelation: true
+      - kind: still
+        duration: 2.5
+        note: "Silent beat: statue in new spot, devotees bowing, quiet"
+        framing: "Wide shot, eye-level"
+        chars: [CHAR_KhadeHanuman, CHAR_Devotees]
+        action: "The statue standing in its new place, devotees bowing with marigold garlands, calm dusk light"
+      - kind: ai
+        vo:
+          hi: "आस्था और इंजीनियरिंग, दोनों ने सर झुकाया।"
+          en: "Faith and engineering, both bowed."
+        framing: "Wide shot, high angle"
+        chars: [CHAR_KhadeHanuman, CHAR_Devotees, CHAR_Engineer]
+        action: "Devotees and the engineer stand together bowing before the statue in the new spot"
+        motion: "Garlands sway gently"
+        env_motion: "golden light fades slowly"
+        camera: "Slow crane-up"
