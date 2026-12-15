@@ -1,0 +1,33 @@
+# Structured script. One beat = one keyframe + one 2-5 s clip. Shot IDs (S01A, S01B…) are assigned automatically.
+# status: draft -> `filmpipe lock` -> locked (required before any paid generation).
+episode: {{episode}}
+title: "{{title}}"
+status: draft
+
+scenes:
+  - id: 1
+    title: "Cold open"
+    location: LOC_Observatory
+    key_light: "from screen left"
+    outline: "What happens in this scene, in two sentences."
+    beats:
+      - kind: ai
+        vo:
+          en: "The radio went dead, and nobody knew why."
+        framing: "Wide shot, eye-level"
+        chars: [CHAR_Rao]
+        placement: "centre midground"
+        action: "stands alone in the dim control room looking at a silent console"
+        motion: "He exhales and shifts his weight"
+        env_motion: "dust motes drift in the lamp light"
+        camera: "Slow dolly-in"
+        sfx: "low room hum, static crackle"
+
+      - kind: ai                 # silent beat: breathing room after the line (template §3A)
+        framing: "Extreme close-up, top-down"
+        props: [PROP_Scope]
+        action: "the needle lies flat on the green screen"
+        motion: "The trace holds perfectly still"
+        env_motion: "faint screen flicker"
+        camera: "Subtle push-in"
+        duration: 2.5

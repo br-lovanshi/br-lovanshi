@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "filmpipe"
+version = "0.1.0"
+description = "Audio-first AI documentary / short-film pipeline (script -> locks -> VO -> keyframes -> clips -> mix -> final)"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6"]
+
+[project.optional-dependencies]
+claude = ["anthropic"]      # `filmpipe draft --api`
+voice = ["edge-tts"]        # free Hindi/English voice provider (edge_tts)
+dev = ["pytest"]
+
+[project.scripts]
+filmpipe = "filmpipe.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["filmpipe*"]
+
+[tool.setuptools.package-data]
+filmpipe = ["templates/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

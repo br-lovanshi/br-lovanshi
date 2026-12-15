@@ -1,0 +1,23 @@
+# Series config (template §1 metadata + pipeline settings)
+title: "{{title}}"
+logline: "One sentence: who wants what, what stands in the way."
+format: "AI Documentary | AI Narrative Short Film"
+target_duration: "3 minutes 30 seconds"
+aspect_ratio: "16:9"          # 16:9 | 2.39:1 is not supported by ffmpeg crop here — use 16:9 or 9:16
+fps: 24
+visual_style: "e.g. 1970s 35mm archival documentary, grounded realism"
+tone_and_pacing: "e.g. suspenseful, measured pauses"
+target_audience: "e.g. history & science enthusiasts on YouTube"
+
+languages: [en]               # first = primary; add hi, etc. Shot length follows the longest language.
+voices:
+  en: {voice: en-US-GuyNeural}          # edge_tts voice; for ElevenLabs use {voice_id: "...", stability: 0.5}
+
+providers:
+  image: manual               # manual | mock
+  video: manual               # manual | mock
+  voice: edge_tts             # edge_tts | elevenlabs | manual | mock
+  llm: anthropic
+
+llm: {model: claude-opus-5-5, effort: high, max_tokens: 16000}
+export: {width: 1920, height: 1080, grain: 6, lut: null}

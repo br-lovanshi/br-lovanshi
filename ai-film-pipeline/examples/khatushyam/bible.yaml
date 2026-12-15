@@ -1,0 +1,56 @@
+# Visual Bible — the ONLY place locks are defined (template §4). Every prompt copies these VERBATIM.
+# Edit a lock => every image/clip built from it turns `stale` and must be re-approved or regenerated.
+# Names: CHAR_<Name> / LOC_<Name> / PROP_<Name>, alphanumeric only.
+
+characters:
+  CHAR_Barbarika: >-
+    Young Indian man in his early twenties, athletic royal build, radiant dark-wheatish complexion, long black hair
+    tied back, no beard, sharp expressive dark eyes, a red tilak on the forehead, wearing a peacock-feathered golden
+    royal mukut (crown) and ornate golden kundalas (earrings), dark-blue and gold silk armour over a gold-embroidered
+    inner tunic with a dark-blue silk angavastram draped over one shoulder, gold armlets
+
+  CHAR_NeelaGhoda: >-
+    Majestic muscular indigo-blue warhorse with a flowing dark mane, wearing silver-and-gold royal tack and a
+    red-and-gold saddle cloth
+
+  CHAR_KrishnaBrahmin: >-
+    Elderly Indian Brahmin man, frail but serene, white beard and thinning grey hair, kind timeless eyes, wearing a
+    plain saffron-ochre dhoti and shawl with a sacred thread, holding a simple wooden staff, a faint warm glow in his
+    eyes
+
+  CHAR_KrishnaDivine: >-
+    Lord Krishna in radiant divine form, serene compassionate timeless presence, dark blue-hued complexion, gentle
+    smile, wearing a peacock-feather crown and yellow pitambara silk with gold ornaments, a subtle golden divine
+    luminescence around him
+
+locations:
+  LOC_KurukshetraDawn: >-
+    Vast ancient Kurukshetra battlefield plain at dawn, foreground trampled earth with tall war banners on poles,
+    midground endless ranks of armoured soldiers with chariots and war elephants standing in ground mist, background
+    low hills under a pale gold sunrise haze
+
+  LOC_BorderRidge: >-
+    Rocky ridge at the edge of the Kurukshetra plain at first light, foreground dry grass and boulders, midground a
+    dusty track descending toward the plain, background the distant massed armies in morning mist under a pale
+    saffron sky
+
+props:
+  PROP_TeenBaan: >-
+    Three golden-bronze divine arrows resting in a quiver, each trailing a faint energy glow, one blue, one crimson,
+    one gold
+
+  PROP_CelestialBow: >-
+    Ornate celestial longbow of dark wood with gold inlay, glowing faintly blue-gold along its limbs
+
+# [STYLE_LOCK] — template §4: camera/film stock, lens, DoF, lighting, palette, texture, aspect ratio.
+style: >-
+  Shot on 35mm IMAX mythological cinema film, 40mm anamorphic lens, shallow depth of field. Warm golden-hour key light
+  with chiaroscuro volumetric god rays and drifting dust motes, deep indigo shadows, rich saffron and gold highlights.
+  Photorealistic textures, natural skin texture, subtle film grain, realistic shadows, 16:9.
+
+# Guardrails (Bible: "deeply respectful of Sanatan Dharma"). Sent as the negative prompt where the tool supports one.
+negative:
+  - modern objects, text, watermark, logo
+  - cartoon or anime style, plastic skin, extra fingers, distorted hands
+  - comedic, sexualised or disrespectful depiction of any deity
+  - altered or invented sacred symbols

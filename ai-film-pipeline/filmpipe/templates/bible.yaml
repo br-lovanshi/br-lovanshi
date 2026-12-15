@@ -1,0 +1,24 @@
+# Visual Bible: the only place locks live. Prompts copy them VERBATIM (template §0, §4).
+characters:
+  CHAR_Rao: >-
+    Man in his fifties, South Asian, short grey hair, round wire glasses, wearing a charcoal wool jacket over a
+    white shirt, a brass watch on the left wrist
+
+locations:
+  LOC_Observatory: >-
+    1970s radio observatory control room, foreground a steel desk with an oscilloscope, midground banks of dial
+    consoles, background a tall window onto a dark dish antenna under a night sky
+
+props:
+  PROP_Scope: >-
+    Green-phosphor oscilloscope in a battered grey metal case, scratched dials, a strip of masking tape labelled
+    "RX-2" along the bottom
+
+style: >-
+  Shot on 35mm Kodak Vision3 500T, 50mm anamorphic lens, shallow depth of field. Warm amber key light from screen
+  left, cool cyan practicals in the background. Muted teal and amber palette, natural skin texture, subtle film
+  grain, realistic shadows, 16:9.
+
+negative:
+  - modern objects, text, watermark, logo
+  - plastic skin, extra fingers, distorted hands

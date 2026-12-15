@@ -1,0 +1,41 @@
+# Series config — template §1 metadata + pipeline settings.
+# Source of truth for the story/look: docs/source/Sanatan_Superhero_AI_Filmmaking_Bible.md
+title: "The Eternal Guardians (Sanatan Legends) — Season 1: SHYAM, The Unbeaten"
+logline: >-
+  Blessed with three infallible divine arrows capable of ending the Kurukshetra War in sixty seconds, a young
+  warrior bound by an unbreakable vow to always fight for the losing side discovers that saving the universe
+  requires sacrificing himself.
+format: "AI narrative series (mythological drama, documentary-style narration)"
+target_duration: "3 episodes x 12-18 minutes"
+aspect_ratio: "16:9"
+fps: 24
+visual_style: "35mm IMAX mythological cinema, photorealistic, chiaroscuro volumetric light, saffron/gold on deep indigo"
+tone_and_pacing: "Spiritual epic, high-stakes moral drama; 75% voiceover-led, measured pauses after revelations"
+target_audience: "Global Hindi + English YouTube/OTT audience; devotees of Khatu Shyam Ji (Rajasthan) / Baliyadev (Gujarat)"
+
+languages: [hi, en]          # first = primary. Shot length follows the LONGER language so one picture cut serves both.
+prompt_dialect: generic      # generic | midjourney (appends --ar)
+
+voices:                      # per-language voice settings, passed to the voice provider
+  hi: {voice: hi-IN-MadhurNeural}      # edge_tts voice name (free drafts). For ElevenLabs: {voice_id: "...", stability: 0.5}
+  en: {voice: en-IN-PrabhatNeural}
+
+providers:
+  image: manual              # manual | mock   (hand off prompts to Midjourney / Flux / Imagen / Higgsfield …)
+  video: manual              # manual | mock   (Kling / Runway / Veo / Hailuo / Seedance …)
+  voice: edge_tts            # edge_tts | elevenlabs | manual | mock
+  llm: anthropic             # script drafting (filmpipe draft --api)
+
+llm: {model: claude-opus-5-5, effort: high, max_tokens: 16000}
+
+timing:
+  clip: {min: 2.0, max: 5.0, establishing_max: 8.0}   # Bible says 6-8 s shots; template says 2-5 s. Default: 5, 8 only for `establishing` beats.
+
+export: {width: 1920, height: 1080, grain: 6, lut: null}   # lut: path to a .cube file for the unified grade
+
+banned_phrases:
+  - in a world where
+  - little did they know
+  - a symphony of
+  - tapestry of
+  - since the dawn of time
